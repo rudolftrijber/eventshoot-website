@@ -3357,6 +3357,14 @@ watch(() => store.role, (role) => {
                 </div>
                 <div class="ia-prod-detail-head__actions">
                   <button
+                    v-if="store.isCrew && !floorMode && !isNewProduction"
+                    class="ia-btn ia-btn--small ia-btn--accent"
+                    type="button"
+                    @click="openNieuweDeelnemer"
+                  >
+                    New participant
+                  </button>
+                  <button
                     v-if="pQuestions.some((q) => q.trim())"
                     class="ia-btn ia-btn--small ia-btn--secondary"
                     type="button"
@@ -3460,10 +3468,7 @@ watch(() => store.role, (role) => {
               </template>
               <template v-else>
                 <div v-if="store.isCrew && !floorMode" class="ia-actions ia-actions--tight">
-                  <button class="ia-btn ia-btn--small ia-btn--accent" type="button" @click="openNieuweDeelnemer">
-                    Nieuwe deelnemer
-                  </button>
-                  <button class="ia-btn ia-btn--small ia-btn--secondary" type="button" @click="openNewGuest">
+                  <button class="ia-btn ia-btn--small ia-btn--accent" type="button" @click="openNewGuest">
                     + New candidate
                   </button>
                 </div>
