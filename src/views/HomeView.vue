@@ -164,8 +164,12 @@ const teaserImages = [
         <div class="hero__overlay"></div>
       </div>
       <div class="container hero__content">
-        <h1 class="hero__title">{{ t('home.h1') }}</h1>
-        <p class="hero__subtitle">{{ t('home.sub') }}</p>
+        <h1 class="hero__title">
+          <span class="hero-in hero-in--title">{{ t('home.h1') }}</span>
+        </h1>
+        <p class="hero__subtitle">
+          <span class="hero-in hero-in--sub">{{ t('home.sub') }}</span>
+        </p>
         <div class="hero__ctas">
           <RouterLink to="/kennismaken" class="btn btn--primary btn--lg">{{ t('home.cta1') }}</RouterLink>
           <RouterLink to="/tarieven" class="btn btn--outline btn--lg">{{ t('home.cta2') }}</RouterLink>
@@ -305,6 +309,52 @@ const teaserImages = [
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.hero-in {
+  display: block;
+}
+
+.hero-in--title {
+  animation: hero-blur-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-in--sub {
+  animation: hero-fade-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+@keyframes hero-blur-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in--title,
+  .hero-in--sub {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 .intro {

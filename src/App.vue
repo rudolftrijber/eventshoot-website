@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import NavBar from '@/components/NavBar.vue'
 import RolfContact from '@/components/RolfContact.vue'
@@ -7,6 +7,10 @@ import FooterSection from '@/components/FooterSection.vue'
 import BackgroundVideo from '@/components/BackgroundVideo.vue'
 import { RouterView } from 'vue-router'
 import { reinitElfsightWidgets } from '@/lib/elfsight'
+import { initButtonSlides } from '@/lib/slideButtons'
+import { initBlockPop } from '@/lib/popBlocks'
+import { initTitleRise } from '@/lib/titleRise'
+import { initPhotoRise } from '@/lib/photoRise'
 import { useStillBackground } from '@/lib/isIosLike'
 
 const STILL_LANDSCAPE = '/DATA_EVENTSHOOT/SITE_IMAGES/BACKGROUND/eventshoot_background_HDL.jpg'
@@ -42,6 +46,13 @@ watch(
     void reinitElfsightWidgets()
   },
 )
+
+onMounted(() => {
+  initButtonSlides()
+  initBlockPop()
+  initTitleRise()
+  initPhotoRise()
+})
 </script>
 
 <template>

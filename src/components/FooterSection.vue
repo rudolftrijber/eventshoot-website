@@ -45,7 +45,7 @@ const knowledgeLinks = computed(() => [
       <div class="footer__col footer__col--brand">
         <a href="/" class="footer__logo-link" aria-label="Eventshoot.nl">
           <img
-            src="/images/logos/logo.svg"
+            src="/images/logos/ES_logo_neg_dik.svg"
             alt="Eventshoot.nl"
             class="footer__logo"
             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
