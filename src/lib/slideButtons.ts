@@ -1,7 +1,9 @@
 const SELECTOR = '.btn, .navbar__cta, .checklist-banner__btn'
 
 function slideAnim(el: HTMLElement) {
-  return el.getAnimations().find((anim) => anim.animationName === 'btn-slide-right')
+  return el.getAnimations().find(
+    (anim): anim is CSSAnimation => anim instanceof CSSAnimation && anim.animationName === 'btn-slide-right',
+  )
 }
 
 function release(el: HTMLElement) {
