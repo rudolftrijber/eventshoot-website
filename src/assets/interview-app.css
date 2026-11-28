@@ -2664,3 +2664,58 @@
   }
 }
 
+.ia-deelnemer-naam {
+  max-width: 36rem;
+  margin: 1.5rem auto;
+  padding: 1.5rem 1.25rem 1.75rem;
+}
+
+.ia-deelnemer-naam .ia-label {
+  margin-top: 1rem;
+}
+
+.ia-deelnemer-naam .ia-input {
+  font-size: 1.35rem;
+  min-height: 3.25rem;
+}
+
+.ia-deelnemer-naam .ia-actions {
+  margin-top: 1.5rem;
+}
+
+.ia-deelnemer-naam .ia-btn {
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+  padding-inline: 2rem;
+}
+
+.ia-deelnemer-vragen {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.ia-deelnemer-vragen__nummer {
+  margin: 0;
+  font-size: clamp(4.5rem, 18vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--color-accent);
+}
+
+.ia-deelnemer-vragen__naam {
+  margin: 0.35rem 0 1.25rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.ia-deelnemer-vragen .ia-questions {
+  flex: 1;
+}
+
+.ia-deelnemer-vragen .ia-btn {
+  min-height: 3.25rem;
+  font-size: 1.1rem;
+  padding-inline: 2rem;
+}
+

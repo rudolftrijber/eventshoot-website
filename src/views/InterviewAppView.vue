@@ -136,6 +136,9 @@ function changeReadScale(direction: 1 | -1) {
 }
 const searchBox = ref('')
 const guestView = ref<GuestView>(null)
+const deelnemerVoornaam = ref('')
+const deelnemerAchternaam = ref('')
+const deelnemerBusy = ref(false)
 const showProdForm = ref(false)
 const manualProductieId = ref<string | null>(null)
 const pickProductieId = ref('')
@@ -279,7 +282,13 @@ const workingProduction = computed(() => {
 const navTitle = computed(() => '')
 
 const navBackLabel = computed(() => {
-  if (guestView.value === 'camera' || guestView.value === 'interviewer' || guestView.value === 'controle') {
+  if (
+    guestView.value === 'camera'
+    || guestView.value === 'interviewer'
+    || guestView.value === 'controle'
+    || guestView.value === 'deelnemer-naam'
+    || guestView.value === 'deelnemer-vragen'
+  ) {
     return 'Production'
   }
   if (store.activeTab === 'candidate') return 'Production'
@@ -580,6 +589,7 @@ const camHeaderTime = computed(() => camGuest.value?.tijd || new Date().toTimeSt
 const crewFocusMode = computed(() => {
   if (guestView.value === 'camera' && Boolean(camGuest.value?.regienummer)) return true
   if (guestView.value === 'interviewer' && Boolean(intGuest.value)) return true
+  if (guestView.value === 'deelnemer-vragen' && Boolean(store.activeGuest)) return true
   return false
 })
 
@@ -667,6 +677,71 @@ function openNewGuest() {
   }
   store.setTab('candidate')
   guestView.value = 'form'
+}
+
+function openNieuweDeelnemer() {
+  deelnemerVoornaam.value = ''
+  deelnemerAchternaam.value = ''
+  deelnemerBusy.value = false
+  store.selectGuest(null)
+  guestView.value = 'deelnemer-naam'
+}
+
+async function verzendDeelnemer() {
+  const voornaam = deelnemerVoornaam.value.trim()
+  const achternaam = deelnemerAchternaam.value.trim()
+  if (!voornaam || !achternaam) {
+    showToast('Vul voornaam en achternaam in')
+    return
+  }
+  const naam = `${voornaam} ${achternaam}`
+  if (naam.length > maxChars.value) {
+    showToast(`Naam max. ${maxChars.value} tekens`)
+    return
+  }
+  const prod = workingProduction.value
+  if (!prod) {
+    showToast('Open eerst een productie')
+    return
+  }
+  const questions = (prod.vragen || []).map((q) => q.trim()).filter(Boolean)
+  deelnemerBusy.value = true
+  try {
+    const created = await store.createGuest({
+      productieNaam: prod.naam,
+      type: 'Participant',
+      naam,
+      functie: '',
+      organisatie: '',
+      questions,
+      datum: prod.datum || '',
+      intakeComplete: false,
+    })
+    const saved = await store.finalizeGuest(created.id, naam, '', '')
+    store.selectGuest(saved.id)
+    guestView.value = 'deelnemer-vragen'
+  } catch (e) {
+    showToast(e instanceof Error ? e.message : 'Opslaan mislukt')
+  } finally {
+    deelnemerBusy.value = false
+  }
+}
+
+async function markDeelnemerOpgenomen() {
+  const guest = store.activeGuest
+  if (!guest || deelnemerBusy.value) return
+  deelnemerBusy.value = true
+  try {
+    await store.updateGuest(guest.id, { status: 'Recorded' })
+    deelnemerVoornaam.value = ''
+    deelnemerAchternaam.value = ''
+    clearGuestOverlay()
+    showToast('Recorded')
+  } catch (e) {
+    showToast(e instanceof Error ? e.message : 'Opslaan mislukt')
+  } finally {
+    deelnemerBusy.value = false
+  }
 }
 
 function openNewProductie() {
@@ -2915,6 +2990,61 @@ watch(() => store.role, (role) => {
             </div>
           </template>
 
+          <template v-if="guestView === 'deelnemer-naam'">
+            <form class="ia-card ia-deelnemer-naam" @submit.prevent="verzendDeelnemer">
+              <h2 class="ia-section-title">Nieuwe deelnemer</h2>
+              <label class="ia-label" for="deelnemer-voornaam">Voornaam</label>
+              <input
+                id="deelnemer-voornaam"
+                v-model="deelnemerVoornaam"
+                class="ia-input"
+                type="text"
+                autocomplete="given-name"
+                enterkeyhint="next"
+                :disabled="deelnemerBusy"
+              />
+              <label class="ia-label" for="deelnemer-achternaam">Achternaam</label>
+              <input
+                id="deelnemer-achternaam"
+                v-model="deelnemerAchternaam"
+                class="ia-input"
+                type="text"
+                autocomplete="family-name"
+                enterkeyhint="send"
+                :disabled="deelnemerBusy"
+              />
+              <div class="ia-actions">
+                <button class="ia-btn ia-btn--accent" type="submit" :disabled="deelnemerBusy">
+                  {{ deelnemerBusy ? 'Bezig…' : 'Verzend' }}
+                </button>
+              </div>
+            </form>
+          </template>
+
+          <template v-if="guestView === 'deelnemer-vragen'">
+            <div v-if="store.activeGuest" class="ia-card ia-deelnemer-vragen">
+              <p class="ia-deelnemer-vragen__nummer">{{ store.activeGuest.regienummer || '—' }}</p>
+              <h2 class="ia-deelnemer-vragen__naam">{{ store.activeGuest.naam }}</h2>
+              <ol v-if="store.activeGuest.questions.some((q) => q.trim())" class="ia-questions">
+                <li v-for="(q, i) in store.activeGuest.questions.filter((q) => q.trim())" :key="i">
+                  <span class="ia-questions__num">{{ i + 1 }}.</span>
+                  <span class="ia-questions__text">{{ q }}</span>
+                </li>
+              </ol>
+              <p v-else class="ia-hint">
+                Nog geen vragen. Zet ze bij deze productie onder Default questions for Participants.
+              </p>
+              <div class="ia-actions">
+                <button
+                  class="ia-btn ia-btn--ok"
+                  type="button"
+                  :disabled="deelnemerBusy"
+                  @click="markDeelnemerOpgenomen"
+                >Recorded</button>
+              </div>
+            </div>
+          </template>
+
           <template v-if="guestView === 'interviewer'">
             <div v-if="intGuest" class="ia-card ia-int-full" :style="readScaleStyle">
               <div class="ia-int-full__head">
@@ -3329,8 +3459,11 @@ watch(() => store.role, (role) => {
                 <p class="ia-empty">Candidates become available after you save this production.</p>
               </template>
               <template v-else>
-                <div v-if="!store.isSet && !floorMode" class="ia-actions ia-actions--tight">
-                  <button class="ia-btn ia-btn--small ia-btn--accent" type="button" @click="openNewGuest">
+                <div v-if="store.isCrew && !floorMode" class="ia-actions ia-actions--tight">
+                  <button class="ia-btn ia-btn--small ia-btn--accent" type="button" @click="openNieuweDeelnemer">
+                    Nieuwe deelnemer
+                  </button>
+                  <button class="ia-btn ia-btn--small ia-btn--secondary" type="button" @click="openNewGuest">
                     + New candidate
                   </button>
                 </div>

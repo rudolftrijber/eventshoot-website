@@ -100,7 +100,7 @@ export interface Gast {
 
 export type TabId = 'productions' | 'production' | 'candidate'
 
-export type GuestView = 'form' | 'controle' | 'camera' | 'interviewer' | null
+export type GuestView = 'form' | 'controle' | 'camera' | 'interviewer' | 'deelnemer-naam' | 'deelnemer-vragen' | null
 
 export const GAST_TYPES = ['Keynote speaker', 'Executive', 'Participant', 'Sponsor', 'Other'] as const
 export const INTAKE_LOCK_TYPES = ['Keynote speaker', 'Executive', 'Sponsor'] as const
