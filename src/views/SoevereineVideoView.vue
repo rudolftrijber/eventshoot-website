@@ -2,12 +2,13 @@
 import { onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import OptimizedImage from '@/components/OptimizedImage.vue'
+import FaqBlock from '@/components/FaqBlock.vue'
 import { useSeo } from '@/composables/useSeo'
 
 const HERO = '/DATA_EVENTSHOOT/SITE_IMAGES/SOEVEREIN/rolf_trijber_interview_5.jpg'
 const PHOTO_DATA = '/DATA_EVENTSHOOT/SITE_IMAGES/SOEVEREIN/DSR_SUMMIT_18_6_2026-79.jpg'
 const PHOTO_TERMS = '/DATA_EVENTSHOOT/SITE_IMAGES/SOEVEREIN/PAS_DenHaag_5_10_26-257.jpg'
-const PHOTO_SOLUTION = '/DATA_EVENTSHOOT/SITE_IMAGES/SOEVEREIN/OBEYA_Summit_26_6_2026-324.jpg'
+const PHOTO_SOLUTION = '/DATA_EVENTSHOOT/SITE_IMAGES/SOEVEREIN/soevereine_kanaal.jpg'
 
 const PAGE_URL = 'https://eventshoot.nl/soevereinevideo'
 const PAGE_TITLE = 'Soevereine video | Eventshoot.nl'
@@ -20,6 +21,39 @@ const channels = [
   'Circulaire IT',
   'Infosecurity Magazine',
   'Cloud Expo',
+]
+
+const faqItems = [
+  {
+    question: 'Is video ook data?',
+    answer:
+      'Ja. Organisaties verhuizen hun mail, bestanden en klantgegevens naar Europese clouds, en terecht. Hun video\'s blijven vaak achter bij YouTube, Vimeo of Wistia. Juist daar staan hun klantverhalen, hun kennis en hun experts op beeld.',
+  },
+  {
+    question: 'Waarom is dat een probleem?',
+    answer:
+      'Zo blijft hun meest zichtbare data in Amerikaanse handen, onder Amerikaanse wetgeving zoals de CLOUD Act. De rest van de data gaat naar Europa, de video\'s niet.',
+  },
+  {
+    question: 'Van wie is mijn video op YouTube?',
+    answer:
+      'Je blijft eigenaar, maar lees de voorwaarden. Bij YouTube geef je met elke upload een wereldwijde, kosteloze licentie om je video te gebruiken, te bewerken en te verspreiden, en die licentie mag YouTube ook doorgeven. Andere platformen vragen vergelijkbare rechten.',
+  },
+  {
+    question: 'Waar staan de video\'s in deze oplossing?',
+    answer:
+      'LuteijnMedia host ze bij Blue Billywig, een Nederlands bedrijf zonder Amerikaanse moeder, met opslag in Europese datacenters. Je video\'s blijven altijd van jou.',
+  },
+  {
+    question: 'Wie maakt de video\'s en wie zorgt voor bereik?',
+    answer:
+      'Eventshoot.nl maakt je video\'s, van vodcast tot interview. LuteijnMedia zorgt daarna voor bereik via ITchannelPRO, DSR, Circulaire IT, Infosecurity Magazine en het Cloud Expo kanaal. Eén aanspreekpunt, één factuur.',
+  },
+  {
+    question: 'Hoe spreek ik jullie op de Cloud Expo?',
+    answer:
+      'Spreek ons op de Cloud Expo na de beurs. Plan een gesprek, of bel Rolf op 06 251 777 28.',
+  },
 ]
 
 onMounted(() => {
@@ -131,21 +165,32 @@ onMounted(() => {
             <li v-for="name in channels" :key="name">{{ name }}</li>
           </ul>
           <p class="sov-expo">Spreek ons op de Cloud Expo na de beurs.</p>
-          <RouterLink to="/kennismaken" class="btn btn--primary btn--lg">Plan een gesprek</RouterLink>
+          <RouterLink to="/kennismaken" class="btn btn--primary btn--lg sov-cta">Plan een gesprek</RouterLink>
         </div>
-        <figure class="sov-photo">
+        <figure class="sov-photo sov-photo--channel">
           <OptimizedImage
             :src="PHOTO_SOLUTION"
-            alt="Cameraman filmt een congres vanaf de zaal"
+            alt="Het DSR-kanaal met congresvideo en interviews"
             preset="content"
           />
         </figure>
       </div>
     </section>
+
+    <FaqBlock
+      :items="faqItems"
+      subtitle="Antwoorden op de vragen rond soevereine video."
+    />
   </main>
 </template>
 
 <style scoped>
+.sov {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
 .sov-kicker {
   font-size: 0.75rem;
   font-weight: 700;
@@ -216,7 +261,7 @@ onMounted(() => {
 }
 
 .sov-band {
-  padding: 5.5rem 0;
+  padding: 7.5rem 0;
 }
 
 .sov-band--data {
@@ -234,7 +279,7 @@ onMounted(() => {
 .sov-split {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 3.5rem;
+  gap: 5rem;
   align-items: center;
 }
 
@@ -284,9 +329,13 @@ onMounted(() => {
   color: #fff;
 }
 
-.sov-expo {
+.sov-copy p.sov-expo {
   color: rgba(255, 255, 255, 0.82);
-  margin-bottom: 1.15rem;
+  margin-bottom: 0;
+}
+
+.sov-cta {
+  margin-top: 3.2rem;
 }
 
 .sov-photo {
@@ -303,6 +352,18 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.sov-photo--channel {
+  aspect-ratio: auto;
+  background: #05070d;
+}
+
+.sov-photo--channel :deep(picture),
+.sov-photo--channel :deep(img) {
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
 }
 
 @media (max-width: 860px) {
@@ -330,10 +391,14 @@ onMounted(() => {
     max-width: none;
   }
 
+  .sov {
+    gap: 2.75rem;
+  }
+
   .sov-split,
   .sov-split--flip {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 2.5rem;
   }
 
   .sov-split--flip .sov-photo {
@@ -341,7 +406,7 @@ onMounted(() => {
   }
 
   .sov-band {
-    padding: 3.5rem 0;
+    padding: 5rem 0;
   }
 }
 </style>

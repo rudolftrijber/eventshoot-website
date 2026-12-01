@@ -33,16 +33,31 @@ const isGalleryEmbed = computed(() => {
 const hideLayout = computed(() => Boolean(route.meta.hideLayout) || isGalleryEmbed.value)
 const hideRolfContact = computed(() => Boolean(route.meta.hideRolfContact))
 const hideBackgroundVideo = computed(() => Boolean(route.meta.hideBackgroundVideo) || isGalleryEmbed.value)
+const hideReviews = computed(() => Boolean(route.meta.hideReviews))
 const stillBackground = useStillBackground()
+
+function clearReviewWidgets() {
+  document.getElementById('ELEV8_PORTAL')?.remove()
+  document.querySelectorAll('[class*="elfsight-app"]').forEach((node) => node.remove())
+}
 
 watch(isGalleryEmbed, (on) => {
   document.documentElement.classList.toggle('gallery-embed', on)
   document.body.classList.toggle('gallery-embed', on)
 }, { immediate: true })
 
+watch(hideReviews, (on) => {
+  document.documentElement.classList.toggle('hide-reviews', on)
+  if (on) clearReviewWidgets()
+}, { immediate: true })
+
 watch(
   () => route.fullPath,
   () => {
+    if (hideReviews.value) {
+      clearReviewWidgets()
+      return
+    }
     void reinitElfsightWidgets()
   },
 )
@@ -152,6 +167,12 @@ body.gallery-embed {
 /* Elfsight portal mag geen klikken onderscheppen */
 #ELEV8_PORTAL {
   pointer-events: none;
+}
+
+/* Op pagina's zonder reviews blijft de widget weg, ook na een eerdere pagina. */
+html.hide-reviews #ELEV8_PORTAL,
+html.hide-reviews [class*='elfsight-app'] {
+  display: none !important;
 }
 /* Maar de widget zelf blijft klikbaar */
 .elfsight-app,
