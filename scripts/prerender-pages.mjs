@@ -21,6 +21,14 @@ const PAGES = [
     locale: 'nl_NL',
   },
   {
+    path: '/soevereinevideo',
+    title: 'Soevereine video | Eventshoot.nl',
+    description:
+      'Video is ook data. Eventshoot.nl en LuteijnMedia bieden een soevereine oplossing, van opname tot bereik. Hosting in Europese datacenters.',
+    image: `${BASE_URL}/DATA_EVENTSHOOT/SITE_IMAGES/SOEVEREIN/rolf_trijber_interview_5.jpg`,
+    locale: 'nl_NL',
+  },
+  {
     path: '/en/diensten/event-vodcast-recording',
     title: 'Event Vodcast Recording | Eventshoot.nl',
     description:

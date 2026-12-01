@@ -9,6 +9,7 @@ const router = createRouter({
     { path: '/eventfotografie', name: 'eventfotografie', component: () => import('../views/EventfotografieView.vue') },
     { path: '/eventvideo', name: 'eventvideo', component: () => import('../views/EventvideoView.vue') },
     { path: '/diensten/event-vodcast-recording', name: 'event-vodcast-recording', component: () => import('../views/EventVodcastView.vue') },
+    { path: '/soevereinevideo', name: 'soevereine-video', component: () => import('../views/SoevereineVideoView.vue') },
     { path: '/en/diensten/event-vodcast-recording', name: 'event-vodcast-recording-en', component: () => import('../views/EventVodcastView.vue'), meta: { locale: 'en' } },
     { path: '/werk', name: 'werk', component: () => import('../views/WerkView.vue') },
     { path: '/werk/:slug', redirect: '/werk' },

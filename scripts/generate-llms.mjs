@@ -58,6 +58,7 @@ ${link('Eventfotografie', `${BASE}/eventfotografie`, 'Foto\'s voor LinkedIn, web
 ${link('Eventvideo', `${BASE}/eventvideo`, 'Social aftermovies, corporate aftermovies en interviews')}
 ${link('Event Vodcast Recording', `${BASE}/diensten/event-vodcast-recording`, 'Ca. 40 branded video\'s uit één eventdag, voor € 3.725')}
 ${link('Event Vodcast Recording (EN)', `${BASE}/en/diensten/event-vodcast-recording`, 'About 40 branded videos from one event day, for € 3,725')}
+${link('Soevereine video', `${BASE}/soevereinevideo`, 'Van opname tot bereik, met hosting in Europese datacenters')}
 ${link('Werk / portfolio', `${BASE}/werk`, 'Selectie congressen, jaarcongressen en bedrijfsbijeenkomsten')}
 ${link('Tarieven', `${BASE}/tarieven`, 'Highlight, Headline en Heroes pakketten')}
 
