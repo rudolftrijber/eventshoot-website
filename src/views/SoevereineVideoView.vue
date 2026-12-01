@@ -185,12 +185,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.sov {
-  display: flex;
-  flex-direction: column;
-  gap: 4.5rem;
-}
-
 .sov-kicker {
   font-size: 0.75rem;
   font-weight: 700;
@@ -389,10 +383,6 @@ onMounted(() => {
 
   .sov-hero__content h1 {
     max-width: none;
-  }
-
-  .sov {
-    gap: 2.75rem;
   }
 
   .sov-split,
