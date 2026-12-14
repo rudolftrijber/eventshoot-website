@@ -358,7 +358,7 @@ onMounted(() => {
 
 .goud-partner img {
   display: block;
-  height: 34px;
+  height: 56px;
   width: auto;
 }
 
