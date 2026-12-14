@@ -15,72 +15,6 @@ const PAGE_DESCRIPTION =
 const signupExternal = computed(() => ZOOM_REGISTRATION_URL.startsWith('http'))
 const signupHref = computed(() => (signupExternal.value ? ZOOM_REGISTRATION_URL : '#aanmelden'))
 
-const fade = [
-  {
-    when: 'De eventdag',
-    label: 'Online aandacht',
-    detail: 'Telefoonfilmpjes van collega\'s, LinkedIn-posts en reposts van vakmedia.',
-    level: 100,
-  },
-  {
-    when: 'Week 1',
-    label: 'Aftermovie en foto\'s',
-    detail: 'Het materiaal van de dag gaat nog één keer de deur uit.',
-    level: 64,
-  },
-  {
-    when: 'Week 2',
-    label: 'Het wordt stil',
-    detail: 'Twee weken later is de aandacht weg.',
-    level: 34,
-  },
-  {
-    when: 'Week 3',
-    label: 'Hebben we nog content?',
-    detail: 'De vraag van marketing, drie weken later.',
-    level: 16,
-  },
-  {
-    when: 'Maand 2',
-    label: 'Uit het geheugen',
-    detail: 'Het event is voorbij. De kennis stond die dag wel in de zaal.',
-    level: 6,
-  },
-]
-
-const present = ['Partners', 'Keynote sprekers', 'Klanten', 'Deelnemers', 'Collega\'s']
-
-const layers = [
-  {
-    name: 'Oppervlakte',
-    kicker: 'Wat de meesten oogsten',
-    note: 'Daar stopt het meestal.',
-    items: ['Aftermovie', 'Eventfoto\'s', 'Telefoonfilmpjes', 'Reposts van vakmedia'],
-  },
-  {
-    name: 'Dieper',
-    kicker: 'Wat er onder ligt',
-    note: 'Echte mensen, echte verhalen, opgenomen op het event zelf.',
-    items: ['Interviews', 'Vodcasts', 'Long form video\'s', 'Short form video\'s'],
-  },
-  {
-    name: 'Goudader',
-    kicker: 'Kennis met blijvende waarde',
-    note: 'Dit werkt door tot je volgende event.',
-    items: ['Vakartikelen', 'Whitepapers', 'Vakmedia', 'Content voor je volgende event'],
-  },
-]
-
-const months = [
-  { when: 'De eventdag', items: ['Aftermovie'] },
-  { when: 'Maand 1', items: ['Interview', 'Shorts'] },
-  { when: 'Maand 2', items: ['Vakartikel'] },
-  { when: 'Maand 3', items: ['Vodcast'] },
-  { when: 'Maand 4', items: ['Shorts'] },
-  { when: 'Maand 5', items: ['Whitepaper'] },
-  { when: 'Maand 6', items: ['Volgend event'] },
-]
-
 const lessons = [
   'Welke onderwerpen je vooraf kiest, zodat je content na het event bruikbaar blijft.',
   'Hoe je van één video artikelen, shorts en whitepapers maakt.',
@@ -192,17 +126,12 @@ onMounted(() => {
         <p class="goud-lead">
           Op de dag van je IT-event gaat alles los. Twee weken later is het stil, en drie weken later vraagt marketing: “Hebben we nog content?”
         </p>
-        <ol class="goud-fade">
-          <li v-for="step in fade" :key="step.when" class="goud-fade__item">
-            <div class="goud-fade__bar" :style="{ '--level': step.level + '%' }" aria-hidden="true">
-              <span></span>
-            </div>
-            <p class="goud-fade__when">{{ step.when }}</p>
-            <p class="goud-fade__label">{{ step.label }}</p>
-            <p class="goud-fade__detail">{{ step.detail }}</p>
-          </li>
-        </ol>
-        <p class="goud-aside">Zonde, want de kennis is er al.</p>
+        <figure class="goud-plate">
+          <img
+            src="/images/it-event-goudmijn/herken-je-dit.png"
+            alt="Grafiek: online aandacht piekt op de eventdag en zakt daarna weg. In week 3 vraagt marketing: hebben we nog content?"
+          />
+        </figure>
       </div>
     </section>
 
@@ -213,27 +142,12 @@ onMounted(() => {
         <p class="goud-lead">
           Sprekers, klanten, partners en collega’s zijn allemaal aanwezig. De meesten blijven aan de oppervlakte. Wie dieper graaft, haalt er content uit voor een half jaar.
         </p>
-        <p class="goud-present__label">Op jouw IT-event is de kennis al aanwezig</p>
-        <ul class="goud-present">
-          <li v-for="name in present" :key="name">{{ name }}</li>
-        </ul>
-        <div class="goud-layers">
-          <article
-            v-for="(layer, index) in layers"
-            :key="layer.name"
-            class="goud-layer"
-            :class="'goud-layer--' + (index + 1)"
-          >
-            <p class="goud-layer__name">{{ layer.name }}</p>
-            <div>
-              <h3>{{ layer.kicker }}</h3>
-              <p>{{ layer.note }}</p>
-            </div>
-            <ul>
-              <li v-for="item in layer.items" :key="item">{{ item }}</li>
-            </ul>
-          </article>
-        </div>
+        <figure class="goud-plate">
+          <img
+            src="/images/it-event-goudmijn/de-goudmijn.png"
+            alt="Drie lagen van een IT-event: wat de meesten oogsten, wat er onder ligt, en de goudader met vakartikelen, whitepapers en vakmedia."
+          />
+        </figure>
       </div>
     </section>
 
@@ -244,12 +158,12 @@ onMounted(() => {
         <p class="goud-lead">
           Elke piek is content uit hetzelfde event. Zo blijf je top of mind bij je doelgroep, tot aan je volgende event.
         </p>
-        <ol class="goud-months">
-          <li v-for="month in months" :key="month.when">
-            <p class="goud-months__when">{{ month.when }}</p>
-            <p v-for="item in month.items" :key="item" class="goud-months__item">{{ item }}</p>
-          </li>
-        </ol>
+        <figure class="goud-plate">
+          <img
+            src="/images/it-event-goudmijn/een-half-jaar.png"
+            alt="Grafiek over zes maanden: alleen de oppervlakte zakt weg, dieper graven houdt pieken tot het volgende event."
+          />
+        </figure>
       </div>
     </section>
 
@@ -401,200 +315,18 @@ onMounted(() => {
   margin-bottom: 2.5rem;
 }
 
-.goud-fade {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1rem;
-  align-items: end;
+.goud-plate {
+  margin: 0;
+  background: #fff;
+  border-radius: 16px;
+  overflow: auto;
+  line-height: 0;
 }
 
-.goud-fade__bar {
-  height: 180px;
-  display: flex;
-  align-items: flex-end;
-  margin-bottom: 1rem;
-}
-
-.goud-fade__bar span {
+.goud-plate img {
   display: block;
   width: 100%;
-  height: var(--level);
-  border-radius: 8px 8px 2px 2px;
-  background: linear-gradient(180deg, #ff9a33 0%, #ff7b00 100%);
-  opacity: 0.95;
-}
-
-.goud-fade__item:nth-child(3) .goud-fade__bar span,
-.goud-fade__item:nth-child(4) .goud-fade__bar span,
-.goud-fade__item:nth-child(5) .goud-fade__bar span {
-  background: rgba(255, 255, 255, 0.28);
-}
-
-.goud-fade__when {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-blue);
-  margin-bottom: 0.35rem;
-}
-
-.goud-fade__label {
-  font-weight: 700;
-  line-height: 1.3;
-  margin-bottom: 0.4rem;
-}
-
-.goud-fade__detail {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-
-.goud-aside {
-  margin-top: 2rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.goud-present__label {
-  font-weight: 700;
-  margin-bottom: 0.85rem;
-}
-
-.goud-present {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-  margin-bottom: 2.25rem;
-}
-
-.goud-present li {
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  padding: 0.4rem 0.85rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.goud-layers {
-  display: grid;
-  gap: 1rem;
-}
-
-.goud-layer {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1.4fr);
-  gap: 1.25rem 2rem;
-  align-items: center;
-  padding: 1.35rem 1.5rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.goud-layer--2 {
-  background: rgba(49, 159, 232, 0.12);
-  border-color: rgba(49, 159, 232, 0.28);
-}
-
-.goud-layer--3 {
-  background: rgba(255, 123, 0, 0.14);
-  border-color: rgba(255, 123, 0, 0.45);
-}
-
-.goud-layer__name {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.goud-layer--3 .goud-layer__name {
-  color: #ffb067;
-}
-
-.goud-layer h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.3rem;
-}
-
-.goud-layer p {
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.5;
-}
-
-.goud-layer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  list-style: none;
-}
-
-.goud-layer li {
-  background: rgba(0, 0, 0, 0.22);
-  border-radius: 999px;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-}
-
-.goud-months {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.75rem;
-  position: relative;
-}
-
-.goud-months::before {
-  content: '';
-  position: absolute;
-  top: 0.55rem;
-  left: 0.4rem;
-  right: 0.4rem;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(255, 123, 0, 0.2), #ff7b00 18%, #ffb067 100%);
-}
-
-.goud-months li {
-  position: relative;
-  padding-top: 1.6rem;
-}
-
-.goud-months li::before {
-  content: '';
-  position: absolute;
-  top: 0.28rem;
-  left: 0;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: #ff7b00;
-  box-shadow: 0 0 0 4px rgba(255, 123, 0, 0.2);
-}
-
-.goud-months__when {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-blue);
-  margin-bottom: 0.55rem;
-}
-
-.goud-months__item {
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.goud-months__item + .goud-months__item {
-  margin-top: 0.25rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.82);
+  height: auto;
 }
 
 .goud-cta {
@@ -681,65 +413,9 @@ onMounted(() => {
 }
 
 @media (max-width: 980px) {
-  .goud-fade {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .goud-fade__item {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    grid-template-areas:
-      'bar when'
-      'bar label'
-      'bar detail';
-    column-gap: 1rem;
-    align-items: center;
-  }
-
-  .goud-fade__bar {
-    grid-area: bar;
-    height: 4.5rem;
-    margin: 0;
-    align-items: stretch;
-  }
-
-  .goud-fade__bar span {
-    height: 100%;
-    width: var(--level);
-    border-radius: 6px;
-  }
-
-  .goud-fade__when { grid-area: when; }
-  .goud-fade__label { grid-area: label; }
-  .goud-fade__detail { grid-area: detail; }
-
-  .goud-layer {
-    grid-template-columns: 1fr;
-    gap: 0.55rem;
-  }
-
-  .goud-months {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .goud-months::before {
-    top: 0;
-    bottom: 0;
-    left: 0.28rem;
-    right: auto;
-    width: 2px;
-    height: auto;
-    background: linear-gradient(180deg, rgba(255, 123, 0, 0.2), #ffb067);
-  }
-
-  .goud-months li {
-    padding: 0 0 1.4rem 1.5rem;
-  }
-
-  .goud-months li::before {
-    top: 0.15rem;
+  .goud-plate img {
+    width: 860px;
+    max-width: none;
   }
 
   .goud-cta__grid {
