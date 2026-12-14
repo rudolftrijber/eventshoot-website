@@ -119,7 +119,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <section class="goud-band goud-band--fade">
+    <section class="goud-band goud-band--orange">
       <div class="container">
         <p class="goud-kicker">Herken je dit?</p>
         <h2>Op de dag gaat alles los. Daarna wordt het stil.</h2>
@@ -135,7 +135,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <section class="goud-band goud-band--dig">
+    <section class="goud-band goud-band--clear">
       <div class="container">
         <p class="goud-kicker">Dieper delven</p>
         <h2>Goud delven in de diepere laag van je event.</h2>
@@ -151,7 +151,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <section class="goud-band goud-band--year">
+    <section class="goud-band goud-band--blue">
       <div class="container">
         <p class="goud-kicker">Een half jaar content</p>
         <h2>Eén event, een half jaar zichtbaar.</h2>
@@ -167,7 +167,7 @@ onMounted(() => {
       </div>
     </section>
 
-    <section id="aanmelden" class="goud-band goud-band--cta">
+    <section id="aanmelden" class="goud-band goud-band--orange">
       <div class="container goud-cta">
         <p class="goud-kicker">Gratis online workshop</p>
         <h2>Hoe haal je een half jaar content uit één IT-event?</h2>
@@ -284,20 +284,20 @@ onMounted(() => {
   padding: 5.5rem 0;
 }
 
-.goud-band--fade {
-  background: rgba(0, 24, 82, 0.94);
+.goud-band--orange {
+  background: rgba(255, 140, 0, 0.42);
 }
 
-.goud-band--dig {
-  background: rgba(0, 8, 48, 0.96);
+.goud-band--orange .goud-kicker {
+  color: #fff;
 }
 
-.goud-band--year {
-  background: rgba(0, 45, 86, 0.94);
+.goud-band--clear {
+  background: transparent;
 }
 
-.goud-band--cta {
-  background: rgba(0, 16, 72, 0.96);
+.goud-band--blue {
+  background: rgba(49, 159, 232, 0.25);
 }
 
 .goud-band h2 {
