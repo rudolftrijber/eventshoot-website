@@ -121,8 +121,8 @@ onMounted(() => {
 
     <section class="goud-band goud-band--orange">
       <div class="container">
-        <p class="goud-kicker">Herken je dit?</p>
-        <h2>Op de dag gaat alles los. Daarna wordt het stil.</h2>
+        <h2 class="goud-hook">Herken je dit?</h2>
+        <p class="goud-hook-sub">Op de dag gaat alles los. Daarna wordt het stil.</p>
         <p class="goud-lead">
           Op de dag van je IT-event gaat alles los. Twee weken later is het stil, en drie weken later vraagt marketing: “Hebben we nog content?”
         </p>
@@ -313,6 +313,22 @@ onMounted(() => {
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 1rem;
+  max-width: 36rem;
+}
+
+.goud-band h2.goud-hook {
+  font-size: clamp(2.75rem, 6.5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+  max-width: none;
+}
+
+.goud-hook-sub {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 0.85rem;
   max-width: 36rem;
 }
 
