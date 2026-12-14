@@ -103,6 +103,12 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
+    <loc>https://eventshoot.nl/it-event-goudmijn</loc>
+    <priority>0.8</priority>
+    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://eventshoot.nl/video</loc>
     <priority>0.4</priority>
     <changefreq>monthly</changefreq>

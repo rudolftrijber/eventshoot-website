@@ -29,6 +29,14 @@ const PAGES = [
     locale: 'nl_NL',
   },
   {
+    path: '/it-event-goudmijn',
+    title: 'IT Event Goudmijn, gratis workshop | Eventshoot.nl',
+    description:
+      'Gratis online workshop op maandag 4 januari 2027, 20:00 uur. Hoe haal je een half jaar content uit één IT-event? Met Rolf Trijber, Sander Hulsman en Eric Luteijn.',
+    image: `${BASE_URL}/DATA_EVENTSHOOT/SITE_IMAGES/WERK/DSR_SUMMIT_18_6_2026-79.jpg`,
+    locale: 'nl_NL',
+  },
+  {
     path: '/en/diensten/event-vodcast-recording',
     title: 'Event Vodcast Recording | Eventshoot.nl',
     description:
