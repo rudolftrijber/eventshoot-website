@@ -164,6 +164,14 @@ onMounted(() => {
             alt="Grafiek over zes maanden: alleen de oppervlakte zakt weg, dieper graven houdt pieken tot het volgende event."
           />
         </figure>
+        <div class="goud-partner">
+          <p>LuteijnMedia is vaste mediapartner van Eventshoot.nl.</p>
+          <ul>
+            <li><img src="/images/it-event-goudmijn/itchannelpro.png" alt="ITchannelPRO" /></li>
+            <li><img src="/images/it-event-goudmijn/circulaire-it.png" alt="Circulaire IT" /></li>
+            <li><img src="/images/it-event-goudmijn/dsr.png" alt="DSR" /></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -327,6 +335,31 @@ onMounted(() => {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.goud-partner {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.goud-partner p {
+  font-weight: 700;
+  margin-bottom: 1.15rem;
+}
+
+.goud-partner ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.75rem 2.25rem;
+}
+
+.goud-partner img {
+  display: block;
+  height: 34px;
+  width: auto;
 }
 
 .goud-cta {
