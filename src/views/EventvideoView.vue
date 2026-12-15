@@ -95,7 +95,7 @@ const videoTypes = computed(() => [
     <section class="ev-block ev-block--1 section">
       <div class="container ev-block__inner ev-block__inner--normal">
         <div class="ev-block__video">
-          <iframe src="https://player.vimeo.com/video/1139974588?h=d77d047995&background=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://player.vimeo.com/video/1139974588?h=d77d047995&title=0&byline=0&portrait=0" title="Social aftermovie" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="ev-block__text">
           <h2 class="ev-block__title">{{ t('ev.block1Title') }}</h2>
@@ -108,7 +108,7 @@ const videoTypes = computed(() => [
     <section class="ev-block ev-block--2 section">
       <div class="container ev-block__inner ev-block__inner--reversed">
         <div class="ev-block__video">
-          <iframe src="https://player.vimeo.com/video/1213854235?background=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://player.vimeo.com/video/1213854235?title=0&byline=0&portrait=0" title="Corporate aftermovie" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="ev-block__text">
           <h2 class="ev-block__title">{{ t('ev.block2Title') }}</h2>
@@ -121,7 +121,7 @@ const videoTypes = computed(() => [
     <section class="ev-block ev-block--3 section">
       <div class="container ev-block__inner ev-block__inner--normal">
         <div class="ev-block__video">
-          <iframe src="https://player.vimeo.com/video/1085449090?background=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://player.vimeo.com/video/1085449090?title=0&byline=0&portrait=0" title="Event interview" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="ev-block__text">
           <h2 class="ev-block__title">{{ t('ev.block3Title') }}</h2>
@@ -134,7 +134,7 @@ const videoTypes = computed(() => [
     <section class="ev-block ev-block--4 section">
       <div class="container ev-block__inner ev-block__inner--reversed">
         <div class="ev-block__video">
-          <iframe src="https://player.vimeo.com/video/1196606331?background=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://player.vimeo.com/video/1196606331?title=0&byline=0&portrait=0" title="Event promotievideo" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="ev-block__text">
           <h2 class="ev-block__title">{{ t('ev.block4Title') }}</h2>
