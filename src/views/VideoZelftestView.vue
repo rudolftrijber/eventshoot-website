@@ -161,6 +161,18 @@ async function sendMail(to: string, subject: string, message: string) {
   })
 }
 
+/** Zonder eigen sjabloon gaat het verslag via het contactformulier naar Rolf. */
+async function sendViaContact(subject: string, message: string) {
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined
+  if (!templateId) throw new Error('VITE_EMAILJS_TEMPLATE_ID ontbreekt')
+  await send(templateId, {
+    from_name: name.value.trim(),
+    from_email: email.value.trim(),
+    phone: '',
+    message: `${subject}\n\n${message}`,
+  })
+}
+
 async function submit() {
   formError.value = ''
   copyFailed.value = false
@@ -172,25 +184,31 @@ async function submit() {
   }
   sending.value = true
   const when = stamp()
+  const subject = `Video zelftest: ${name.value.trim()}, ${company.value.trim()}, ${result.value.title}`
+  const report = rolfMessage(when)
+  const zelftestId = import.meta.env.VITE_EMAILJS_ZELFTEST_TEMPLATE_ID as string | undefined
   try {
-    await sendMail(
-      'rolf@eventshoot.nl',
-      `Video zelftest: ${name.value.trim()}, ${company.value.trim()}, ${result.value.title}`,
-      rolfMessage(when),
-    )
+    if (zelftestId) {
+      await sendMail('rolf@eventshoot.nl', subject, report)
+    } else {
+      await sendViaContact(subject, report)
+      copyFailed.value = true
+    }
   } catch {
     formError.value = 'De uitslag kon niet worden verstuurd. Probeer het nog eens.'
     sending.value = false
     return
   }
-  try {
-    await sendMail(
-      email.value.trim(),
-      `Je video zelftest: ${result.value.title}`,
-      visitorMessage(),
-    )
-  } catch {
-    copyFailed.value = true
+  if (zelftestId) {
+    try {
+      await sendMail(
+        email.value.trim(),
+        `Je video zelftest: ${result.value.title}`,
+        visitorMessage(),
+      )
+    } catch {
+      copyFailed.value = true
+    }
   }
   sending.value = false
   step.value = 'result'
