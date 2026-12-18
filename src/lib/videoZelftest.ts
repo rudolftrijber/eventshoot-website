@@ -125,5 +125,5 @@ export function resultFor(points: number[]): ResultId {
 }
 
 export function csvCell(value: string): string {
-  return value.replaceAll(';', ',').replaceAll('\n', ' ').trim()
+  return value.replace(/;/g, ',').replace(/\n/g, ' ').trim()
 }
