@@ -21,6 +21,14 @@ const PAGES = [
     locale: 'nl_NL',
   },
   {
+    path: '/video-uitleg',
+    title: 'Video uitleg: zo werkt B2B video | Eventshoot.nl',
+    description:
+      'Waarom B2B video werkt, wat long en short form is, hoe je met video klanten wint en waar je je video\'s het beste kwijt kunt. Met gratis PDF\'s.',
+    image: `${BASE_URL}/images/video-uitleg/waarom-10-redenen.png`,
+    locale: 'nl_NL',
+  },
+  {
     path: '/soevereinevideo',
     title: 'Soevereine video | Eventshoot.nl',
     description:

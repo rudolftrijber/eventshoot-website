@@ -16,6 +16,7 @@ const STATIC_PAGES = [
   { path: '/eventvideo', priority: '0.9', changefreq: 'monthly' },
   { path: '/diensten/event-vodcast-recording', priority: '0.9', changefreq: 'monthly' },
   { path: '/soevereinevideo', priority: '0.7', changefreq: 'monthly' },
+  { path: '/video-uitleg', priority: '0.7', changefreq: 'monthly' },
   { path: '/it-event-goudmijn', priority: '0.8', changefreq: 'weekly' },
   { path: '/en/diensten/event-vodcast-recording', priority: '0.8', changefreq: 'monthly' },
   { path: '/werk', priority: '0.8', changefreq: 'monthly' },
