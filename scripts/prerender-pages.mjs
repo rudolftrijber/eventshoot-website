@@ -21,11 +21,19 @@ const PAGES = [
     locale: 'nl_NL',
   },
   {
-    path: '/video-uitleg',
-    title: 'Video uitleg: zo werkt B2B video | Eventshoot.nl',
+    path: '/video-zelftest',
+    title: 'Ben jij klaar voor B2B video? Doe de zelftest | Eventshoot.nl',
     description:
-      'Waarom B2B video werkt, wat long en short form is, hoe je met video klanten wint en waar je je video\'s het beste kwijt kunt. Met gratis PDF\'s.',
+      'Zeven vragen, twee minuten. Ontdek of jouw bedrijf klaar is om met B2B video echt resultaat te halen.',
     image: `${BASE_URL}/images/video-uitleg/waarom-10-redenen.png`,
+    locale: 'nl_NL',
+  },
+  {
+    path: '/video-uitleg',
+    title: 'Hoe win je nieuwe klanten met video? | Eventshoot.nl',
+    description:
+      'Video levert alleen iets op als je het lang genoeg en regelmatig doet. Zo werken de funnel, long en short form en de videokringloop. Met gratis PDF\'s.',
+    image: `${BASE_URL}/images/video-uitleg/hoe-funnel.png`,
     locale: 'nl_NL',
   },
   {

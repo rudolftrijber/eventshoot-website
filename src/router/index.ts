@@ -11,6 +11,7 @@ const router = createRouter({
     { path: '/diensten/event-vodcast-recording', name: 'event-vodcast-recording', component: () => import('../views/EventVodcastView.vue') },
     { path: '/soevereinevideo', name: 'soevereine-video', component: () => import('../views/SoevereineVideoView.vue'), meta: { hideReviews: true } },
     { path: '/video-uitleg', name: 'video-uitleg', component: () => import('../views/VideoUitlegView.vue'), meta: { hideReviews: true } },
+    { path: '/video-zelftest', name: 'video-zelftest', component: () => import('../views/VideoZelftestView.vue'), meta: { hideReviews: true } },
     { path: '/it-event-goudmijn', name: 'it-event-goudmijn', component: () => import('../views/ItEventGoudmijnView.vue'), meta: { hideReviews: true } },
     { path: '/en/diensten/event-vodcast-recording', name: 'event-vodcast-recording-en', component: () => import('../views/EventVodcastView.vue'), meta: { locale: 'en' } },
     { path: '/werk', name: 'werk', component: () => import('../views/WerkView.vue') },
