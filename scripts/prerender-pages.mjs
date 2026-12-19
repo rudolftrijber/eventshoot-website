@@ -32,9 +32,10 @@ const PAGES = [
     path: '/video-uitleg',
     title: 'Hoe win je nieuwe klanten met video? | Eventshoot.nl',
     description:
-      'Video levert alleen iets op als je het lang genoeg en regelmatig doet. Zo werken de funnel, long en short form en de videokringloop. Met gratis PDF\'s.',
+      'Video levert alleen iets op als je het lang genoeg en regelmatig doet. Zo werken de funnel, long en short form en de videokringloop.',
     image: `${BASE_URL}/images/video-uitleg/hoe-funnel.png`,
     locale: 'nl_NL',
+    robots: 'noindex, nofollow',
   },
   {
     path: '/soevereinevideo',

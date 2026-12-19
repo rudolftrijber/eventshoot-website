@@ -5,6 +5,7 @@ interface SeoOptions {
   url?: string
   locale?: 'nl' | 'en'
   alternates?: { hreflang: string; url: string }[]
+  robots?: string
 }
 
 const BASE_URL = 'https://eventshoot.nl'
@@ -18,6 +19,7 @@ export function useSeo(options: SeoOptions) {
     url = BASE_URL,
     locale = 'nl',
     alternates = [],
+    robots,
   } = options
 
   document.title = title
@@ -36,6 +38,7 @@ export function useSeo(options: SeoOptions) {
   setMeta('name', 'twitter:image', image)
   setCanonical(url)
   setHreflang(alternates)
+  if (robots) setMeta('name', 'robots', robots)
 }
 
 function setCanonical(url: string) {

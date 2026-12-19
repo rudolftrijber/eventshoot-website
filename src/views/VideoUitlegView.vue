@@ -1,15 +1,19 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useSeo } from '@/composables/useSeo'
 
-const NAV = [
-  { id: 'funnel', label: 'Funnel' },
-  { id: 'long-short', label: 'Long en short form' },
-  { id: 'kringloop', label: 'Kringloop' },
-  { id: 'zelftest', label: 'Zelftest' },
-  { id: 'redenen', label: '10 redenen' },
-] as const
+const HASH_TO_STEP: Record<string, number> = {
+  '#funnel': 1,
+  '#hoe': 1,
+  '#waar': 1,
+  '#long-short': 2,
+  '#wat': 2,
+  '#kringloop': 3,
+  '#waarom': 4,
+  '#redenen': 4,
+  '#zelftest': 4,
+}
 
 const featured = [
   {
@@ -122,13 +126,20 @@ const formatAlt = 'Verschil tussen short form en long form. Short form is een ko
 const loopAlt = 'De videokringloop in zes stappen: strategie, productie, content, bereik, publiceren en traffic. Onder elke stap staat wie het doet. Valt er één stap weg, dan werkt video niet.'
 const reasonsAlt = 'Tien onderzoekscijfers waarom B2B video werkt, met bronnen als Brightcove, LinkedIn, DataReportal en Wyzowl.'
 
-const active = ref('funnel')
+const route = useRoute()
+const router = useRouter()
 const moreOpen = ref({ funnel: false, formats: false, loop: false, reasons: false })
 const lightbox = ref<{ src: string; alt: string } | null>(null)
 const dialogEl = ref<HTMLDialogElement | null>(null)
-const navEl = ref<HTMLElement | null>(null)
+const didTest = ref(false)
 
-let observer: IntersectionObserver | null = null
+const currentStep = computed(() => {
+  const fromHash = HASH_TO_STEP[route.hash]
+  if (fromHash) return fromHash
+  const raw = Number(route.query.stap)
+  if (raw >= 1 && raw <= 4) return raw
+  return 1
+})
 
 function openDrawing(src: string, alt: string) {
   lightbox.value = { src, alt }
@@ -142,12 +153,14 @@ function onDialogClick(event: MouseEvent) {
   if (event.target === dialogEl.value) closeLightbox()
 }
 
-function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'auto' })
+function go(step: number) {
+  router.push({ path: '/video-uitleg', query: { stap: String(step) } })
 }
 
-function onHashChange() {
-  if (window.location.hash === '#waar') scrollToTop()
+function syncHash() {
+  const mapped = HASH_TO_STEP[route.hash]
+  if (!mapped) return
+  router.replace({ path: '/video-uitleg', query: { stap: String(mapped) } })
 }
 
 watch(lightbox, async (value) => {
@@ -158,60 +171,43 @@ watch(lightbox, async (value) => {
   if (!value && dialog.open) dialog.close()
 })
 
-watch(active, (id) => {
-  const link = navEl.value?.querySelector<HTMLAnchorElement>(`a[href="#${id}"]`)
-  link?.scrollIntoView({ inline: 'center', block: 'nearest' })
+watch(currentStep, () => {
+  moreOpen.value = { funnel: false, formats: false, loop: false, reasons: false }
+  window.scrollTo({ top: 0, behavior: 'auto' })
 })
+
+watch(() => route.hash, syncHash)
 
 onMounted(() => {
   useSeo({
     title: 'Hoe win je nieuwe klanten met video? | Eventshoot.nl',
-    description: 'Video levert alleen iets op als je het lang genoeg en regelmatig doet. Zo werken de funnel, long en short form en de videokringloop. Met gratis PDF\'s.',
+    description: 'Video levert alleen iets op als je het lang genoeg en regelmatig doet. Zo werken de funnel, long en short form en de videokringloop.',
     image: 'https://eventshoot.nl/images/video-uitleg/hoe-funnel.png',
     url: 'https://eventshoot.nl/video-uitleg',
+    robots: 'noindex, nofollow',
   })
-  if (window.location.hash === '#waar') scrollToTop()
-  observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-      if (visible?.target.id) active.value = visible.target.id
-    },
-    { rootMargin: '-20% 0px -55% 0px', threshold: [0.15, 0.4, 0.7] },
-  )
-  for (const item of NAV) {
-    const el = document.getElementById(item.id)
-    if (el) observer.observe(el)
+  try {
+    didTest.value = sessionStorage.getItem('eventshoot-video-zelftest') === '1'
+  } catch {
+    didTest.value = false
   }
-  window.addEventListener('hashchange', onHashChange)
+  syncHash()
 })
 
 onUnmounted(() => {
-  observer?.disconnect()
-  window.removeEventListener('hashchange', onHashChange)
+  document.querySelector('meta[name="robots"]')?.remove()
 })
 </script>
 
 <template>
   <main class="vu">
-    <span id="waar" class="vu-alias"></span>
-    <nav ref="navEl" class="vu-nav" aria-label="Onderdelen van deze pagina">
-      <div class="vu-nav__row">
-        <a
-          v-for="item in NAV"
-          :key="item.id"
-          :href="`#${item.id}`"
-          :aria-current="active === item.id ? 'true' : undefined"
-        >
-          {{ item.label }}
-        </a>
-      </div>
-    </nav>
-
     <div class="container vu__inner">
-      <section id="funnel" class="vu-section">
-        <span id="hoe" class="vu-alias"></span>
+      <p class="vu-progress__label">Stap {{ currentStep }} van 4</p>
+      <div class="vu-progress" role="progressbar" :aria-valuenow="currentStep" aria-valuemin="1" aria-valuemax="4">
+        <span :style="{ width: `${(currentStep / 4) * 100}%` }" />
+      </div>
+
+      <section v-if="currentStep === 1" class="vu-section">
         <h1>Hoe win je nieuwe klanten met video?</h1>
         <p class="vu-lead">Video levert alleen iets op als je het lang genoeg en regelmatig doet.</p>
         <figure class="vu-figure">
@@ -241,20 +237,18 @@ onUnmounted(() => {
         </button>
         <div id="funnel-more" class="vu-more__body" :hidden="!moreOpen.funnel">
           <ol class="vu-steps">
-            <li v-for="(step, index) in funnelSteps" :key="step.title">
+            <li v-for="(item, index) in funnelSteps" :key="item.title">
               <span>{{ index + 1 }}</span>
               <div>
-                <h3>{{ step.title }}</h3>
-                <p>{{ step.text }}</p>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
               </div>
             </li>
           </ol>
         </div>
-        <p class="vu-pdf"><a href="/downloads/long-en-short-form-video.pdf" download>Download als PDF</a></p>
       </section>
 
-      <section id="long-short" class="vu-section">
-        <span id="wat" class="vu-alias"></span>
+      <section v-else-if="currentStep === 2" class="vu-section">
         <h2>Long form en short form, wat is het?</h2>
         <figure class="vu-figure">
           <button type="button" class="vu-zoom" aria-label="Vergroot de tekening over long form en short form" @click="openDrawing('/images/video-uitleg/wat-long-en-short-form.png', formatAlt)">
@@ -264,7 +258,7 @@ onUnmounted(() => {
                 srcset="/opt/images/video-uitleg/wat-long-en-short-form.w800.webp 800w, /opt/images/video-uitleg/wat-long-en-short-form.w1200.webp 1200w, /opt/images/video-uitleg/wat-long-en-short-form.w1600.webp 1600w"
                 sizes="(max-width: 700px) 100vw, 900px"
               />
-              <img src="/images/video-uitleg/wat-long-en-short-form.png" :alt="formatAlt" width="1600" height="1133" loading="lazy" decoding="async" />
+              <img src="/images/video-uitleg/wat-long-en-short-form.png" :alt="formatAlt" width="1600" height="1133" loading="eager" decoding="async" />
             </picture>
           </button>
           <figcaption>Klik op de tekening om hem groter te zien.</figcaption>
@@ -302,10 +296,9 @@ onUnmounted(() => {
           </ol>
           <p>Long form hoort op je eigen website of videokanaal, niet op LinkedIn.</p>
         </div>
-        <p class="vu-pdf"><a href="/downloads/long-en-short-form-video.pdf" download>Download als PDF</a></p>
       </section>
 
-      <section id="kringloop" class="vu-section">
+      <section v-else-if="currentStep === 3" class="vu-section">
         <h2>De videokringloop</h2>
         <figure class="vu-figure">
           <button type="button" class="vu-zoom" aria-label="Vergroot de tekening van de videokringloop" @click="openDrawing('/images/video-uitleg/hoe-videokringloop.png', loopAlt)">
@@ -315,7 +308,7 @@ onUnmounted(() => {
                 srcset="/opt/images/video-uitleg/hoe-videokringloop.w800.webp 800w, /opt/images/video-uitleg/hoe-videokringloop.w1200.webp 1200w, /opt/images/video-uitleg/hoe-videokringloop.w1600.webp 1600w"
                 sizes="(max-width: 700px) 100vw, 900px"
               />
-              <img src="/images/video-uitleg/hoe-videokringloop.png" :alt="loopAlt" width="1600" height="1133" loading="lazy" decoding="async" />
+              <img src="/images/video-uitleg/hoe-videokringloop.png" :alt="loopAlt" width="1600" height="1133" loading="eager" decoding="async" />
             </picture>
           </button>
           <figcaption>Klik op de tekening om hem groter te zien.</figcaption>
@@ -326,74 +319,71 @@ onUnmounted(() => {
         </button>
         <div id="loop-more" class="vu-more__body" :hidden="!moreOpen.loop">
           <ol class="vu-steps">
-            <li v-for="(step, index) in loopSteps" :key="step.title">
+            <li v-for="(item, index) in loopSteps" :key="item.title">
               <span>{{ index + 1 }}</span>
               <div>
-                <h3>{{ step.title }}</h3>
-                <p class="vu-kicker">{{ step.who }}</p>
-                <p>{{ step.text }}</p>
+                <h3>{{ item.title }}</h3>
+                <p class="vu-kicker">{{ item.who }}</p>
+                <p>{{ item.text }}</p>
               </div>
             </li>
           </ol>
         </div>
-        <p class="vu-pdf"><a href="/downloads/de-videokringloop.pdf" download>Download als PDF</a></p>
       </section>
-    </div>
 
-    <section id="zelftest" class="vu-band">
-      <div class="container vu-band__inner">
-        <h2>Ben jij er klaar voor?</h2>
-        <p>Zeven vragen, twee minuten. Ontdek of video bij jouw bedrijf past.</p>
-        <RouterLink class="btn btn--lg vu-band__btn" to="/video-zelftest">Doe de zelftest</RouterLink>
-      </div>
-    </section>
+      <section v-else class="vu-section">
+        <h2>Klaar voor de volgende stap?</h2>
+        <p>Je hebt nu gezien hoe video werkt, en wat ervoor nodig is. In een kort gesprek kijken we samen wat dit voor jouw bedrijf betekent.</p>
+        <RouterLink class="btn btn--primary btn--lg" to="/kennismaken">Plan een gesprek</RouterLink>
 
-    <div class="container vu__inner">
-      <section id="redenen" class="vu-section">
-        <span id="waarom" class="vu-alias"></span>
-        <h2>Waarom B2B video werkt</h2>
-        <p>Uit onderzoek onder kopers, beslissers en marketeers.</p>
-        <ul class="vu-stats">
-          <li v-for="reason in featured" :key="reason.title">
-            <p class="vu-stat">{{ reason.stat }}</p>
-            <h3>{{ reason.title }}</h3>
-            <p>{{ reason.text }}</p>
-            <p class="vu-kicker">Bron: {{ reason.source }}</p>
-          </li>
-        </ul>
-        <button type="button" class="vu-more" :aria-expanded="moreOpen.reasons" aria-controls="reasons-more" @click="moreOpen.reasons = !moreOpen.reasons">
-          {{ moreOpen.reasons ? 'Toon minder' : 'Toon alle 10' }}
-        </button>
-        <div id="reasons-more" class="vu-more__body" :hidden="!moreOpen.reasons">
+        <div class="vu-reasons">
+          <h3>Waarom B2B video werkt</h3>
+          <p>Uit onderzoek onder kopers, beslissers en marketeers.</p>
           <ul class="vu-stats">
-            <li v-for="reason in moreReasons" :key="reason.title">
+            <li v-for="reason in featured" :key="reason.title">
               <p class="vu-stat">{{ reason.stat }}</p>
               <h3>{{ reason.title }}</h3>
               <p>{{ reason.text }}</p>
               <p class="vu-kicker">Bron: {{ reason.source }}</p>
             </li>
           </ul>
-          <figure class="vu-figure">
-            <button type="button" class="vu-zoom" aria-label="Vergroot de tekening met tien redenen" @click="openDrawing('/images/video-uitleg/waarom-10-redenen.png', reasonsAlt)">
-              <picture>
-                <source
-                  type="image/webp"
-                  srcset="/opt/images/video-uitleg/waarom-10-redenen.w800.webp 800w, /opt/images/video-uitleg/waarom-10-redenen.w1200.webp 1200w, /opt/images/video-uitleg/waarom-10-redenen.w1600.webp 1600w"
-                  sizes="(max-width: 700px) 100vw, 900px"
-                />
-                <img src="/images/video-uitleg/waarom-10-redenen.png" :alt="reasonsAlt" width="1600" height="1133" loading="lazy" decoding="async" />
-              </picture>
-            </button>
-            <figcaption>Klik op de tekening om hem groter te zien.</figcaption>
-          </figure>
+          <button type="button" class="vu-more" :aria-expanded="moreOpen.reasons" aria-controls="reasons-more" @click="moreOpen.reasons = !moreOpen.reasons">
+            {{ moreOpen.reasons ? 'Toon minder' : 'Toon alle 10' }}
+          </button>
+          <div id="reasons-more" class="vu-more__body" :hidden="!moreOpen.reasons">
+            <ul class="vu-stats">
+              <li v-for="reason in moreReasons" :key="reason.title">
+                <p class="vu-stat">{{ reason.stat }}</p>
+                <h3>{{ reason.title }}</h3>
+                <p>{{ reason.text }}</p>
+                <p class="vu-kicker">Bron: {{ reason.source }}</p>
+              </li>
+            </ul>
+            <figure class="vu-figure">
+              <button type="button" class="vu-zoom" aria-label="Vergroot de tekening met tien redenen" @click="openDrawing('/images/video-uitleg/waarom-10-redenen.png', reasonsAlt)">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="/opt/images/video-uitleg/waarom-10-redenen.w800.webp 800w, /opt/images/video-uitleg/waarom-10-redenen.w1200.webp 1200w, /opt/images/video-uitleg/waarom-10-redenen.w1600.webp 1600w"
+                    sizes="(max-width: 700px) 100vw, 900px"
+                  />
+                  <img src="/images/video-uitleg/waarom-10-redenen.png" :alt="reasonsAlt" width="1600" height="1133" loading="lazy" decoding="async" />
+                </picture>
+              </button>
+              <figcaption>Klik op de tekening om hem groter te zien.</figcaption>
+            </figure>
+          </div>
         </div>
-        <p class="vu-pdf"><a href="/downloads/10-redenen-b2b-video.pdf" download>Download als PDF</a></p>
+
+        <p v-if="!didTest" class="vu-quiet">
+          Nog niet gedaan? <RouterLink to="/video-zelftest">Doe de zelftest.</RouterLink>
+        </p>
       </section>
 
-      <aside class="vu-cta">
-        <h2>Vragen of zelf aan de slag?</h2>
-        <RouterLink class="btn btn--primary btn--lg" to="/kennismaken">Neem contact op</RouterLink>
-      </aside>
+      <div class="vu-steps-nav">
+        <button v-if="currentStep > 1" type="button" class="btn btn--outline" @click="go(currentStep - 1)">Vorige stap</button>
+        <button v-if="currentStep < 4" type="button" class="btn btn--primary" @click="go(currentStep + 1)">Volgende stap</button>
+      </div>
     </div>
 
     <dialog ref="dialogEl" class="vu-dialog" @click="onDialogClick" @close="closeLightbox">
@@ -415,55 +405,28 @@ onUnmounted(() => {
   max-width: 980px;
 }
 
-.vu-alias {
-  display: block;
-  height: 0;
-  scroll-margin-top: 12rem;
-}
-
-.vu-nav {
-  position: sticky;
-  top: 112px;
-  z-index: 40;
-  margin: 0 0 1.5rem;
-  background: #000740;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.vu-nav__row {
-  display: flex;
-  gap: 0.35rem;
-  overflow-x: auto;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0.55rem 1rem;
-  -webkit-overflow-scrolling: touch;
-}
-
-.vu-nav a {
-  flex: 0 0 auto;
-  color: #fff;
-  text-decoration: none;
+.vu-progress__label {
+  color: var(--color-text-muted);
   font-weight: 700;
-  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+}
+
+.vu-progress {
+  height: 8px;
   border-radius: 999px;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-bottom: 1.4rem;
 }
 
-.vu-nav a[aria-current='true'] {
+.vu-progress span {
+  display: block;
+  height: 100%;
   background: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.vu-section {
-  scroll-margin-top: 12rem;
-  margin-bottom: 3.5rem;
 }
 
 .vu-section h1,
-.vu-section h2,
-.vu-cta h2 {
+.vu-section h2 {
   font-size: clamp(1.7rem, 3.4vw, 2.6rem);
   font-weight: 800;
   line-height: 1.15;
@@ -479,7 +442,8 @@ onUnmounted(() => {
 }
 
 .vu-section > p,
-.vu-more__body p {
+.vu-more__body p,
+.vu-reasons > p {
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.92);
   max-width: 42rem;
@@ -575,7 +539,8 @@ onUnmounted(() => {
 
 .vu-steps h3,
 .vu-cols h3,
-.vu-stats h3 {
+.vu-stats h3,
+.vu-reasons > h3 {
   margin: 0 0 0.25rem;
   font-size: 1rem;
 }
@@ -613,45 +578,19 @@ onUnmounted(() => {
   margin-top: 0.35rem;
 }
 
-.vu-pdf {
-  margin-top: 0.85rem;
+.vu-reasons {
+  margin-top: 2.2rem;
 }
 
-.vu-pdf a {
-  color: #fff;
-  font-weight: 700;
-}
-
-.vu-band {
-  scroll-margin-top: 12rem;
-  background: var(--color-accent);
-  color: #fff;
-  padding: 2.4rem 0;
-  margin: 0 0 3.5rem;
-}
-
-.vu-band h2 {
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
-  font-weight: 800;
-  margin-bottom: 0.45rem;
-}
-
-.vu-band p {
-  font-size: 1.05rem;
-  margin-bottom: 1rem;
-  max-width: 36rem;
-}
-
-.vu-band__btn {
-  background: #fff;
-  color: #000740;
-  border-color: #fff;
+.vu-reasons > h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
 }
 
 .vu-stats {
   list-style: none;
   padding: 0;
-  margin: 0 0 1rem;
+  margin: 1rem 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
@@ -665,8 +604,22 @@ onUnmounted(() => {
   margin-bottom: 0.4rem;
 }
 
-.vu-cta {
-  padding-top: 0.5rem;
+.vu-quiet {
+  margin-top: 1.6rem;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.vu-quiet a {
+  color: #fff;
+  font-weight: 700;
+}
+
+.vu-steps-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
 }
 
 .vu-dialog {
@@ -709,8 +662,8 @@ onUnmounted(() => {
 
 .vu-more:focus-visible,
 .vu-zoom:focus-visible,
-.vu-nav a:focus-visible,
-.vu-dialog__close:focus-visible {
+.vu-dialog__close:focus-visible,
+.vu-steps-nav .btn:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
@@ -718,10 +671,6 @@ onUnmounted(() => {
 @media (max-width: 700px) {
   .vu {
     padding-top: 7.5rem;
-  }
-
-  .vu-nav {
-    top: 108px;
   }
 
   .vu-figure {
@@ -739,6 +688,10 @@ onUnmounted(() => {
 
   .vu-stat {
     font-size: 2.6rem;
+  }
+
+  .vu-steps-nav .btn {
+    width: 100%;
   }
 }
 

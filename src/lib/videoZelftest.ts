@@ -96,19 +96,19 @@ export const QUESTIONS: ZelftestQuestion[] = [
 export const RESULT_COPY: Record<ResultId, { title: string; text: string }> = {
   klaar: {
     title: 'Je bent er klaar voor.',
-    text: 'Je snapt dat video een lange adem vraagt, en je durft je gezicht te laten zien. Dat is precies wat werkt. Laten we kennismaken.',
+    text: 'Je snapt dat video een lange adem vraagt, en je durft je gezicht te laten zien. Dat is precies wat werkt. We nemen je nu in vier stappen mee in hoe je met video nieuwe klanten wint.',
   },
   bijna: {
     title: 'Bijna.',
-    text: 'De wil is er, maar op een paar punten zit nog een gat. Hieronder lees je waar, en hoe je dat oplost.',
+    text: 'De wil is er, maar op een paar punten zit nog een gat. Lees hieronder waar. Daarna nemen we je in vier stappen mee in hoe je met video nieuwe klanten wint.',
   },
   'nog-niet': {
     title: 'Nog niet.',
-    text: 'Eerlijk gezegd levert video je nu waarschijnlijk weinig op. Dat is ook een goed antwoord. Lees de uitleg, en kom terug als je er klaar voor bent.',
+    text: 'Bedankt voor je eerlijke antwoorden. Video levert alleen iets op als je het lang genoeg en regelmatig doet, en als je doorgaat als het even tegenzit. Op dit moment past dat nog niet bij jullie, en dan zijn wij eerlijk gezegd niet de juiste partij. Verandert dat, dan horen we graag van je.',
   },
 }
 
-/** Vraag 1, 2 en 5 (index 0, 1 en 4). Een 0 daarop mag nooit "klaar" worden. */
+/** Vraag 1, 2 en 5 (index 0, 1 en 4). Een 0 daarop geeft altijd Nog niet. */
 const CAP_INDEXES = [0, 1, 4]
 
 export function totalScore(points: number[]): number {
@@ -117,11 +117,9 @@ export function totalScore(points: number[]): number {
 
 export function resultFor(points: number[]): ResultId {
   const total = totalScore(points)
-  let result: ResultId = total >= 11 ? 'klaar' : total >= 6 ? 'bijna' : 'nog-niet'
-  if (result === 'klaar' && CAP_INDEXES.some((index) => points[index] === 0)) {
-    result = 'bijna'
-  }
-  return result
+  if (CAP_INDEXES.some((index) => points[index] === 0) || total <= 5) return 'nog-niet'
+  if (total <= 10) return 'bijna'
+  return 'klaar'
 }
 
 export function csvCell(value: string): string {

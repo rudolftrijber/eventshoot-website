@@ -40,8 +40,8 @@ const points = computed(() =>
 const total = computed(() => totalScore(points.value))
 const resultId = computed<ResultId>(() => resultFor(points.value))
 const result = computed(() => RESULT_COPY[resultId.value])
-const zeroNotes = computed(() =>
-  QUESTIONS.filter((_, index) => points.value[index] === 0),
+const gapNotes = computed(() =>
+  QUESTIONS.filter((_, index) => (points.value[index] ?? 0) <= 1),
 )
 
 const emailOk = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))
@@ -133,19 +133,26 @@ function rolfMessage(when: string) {
 }
 
 function visitorMessage() {
-  return [
+  const lines = [
     `Hoi ${name.value.trim()},`,
     '',
     `Je uitslag: ${result.value.title}`,
     '',
     result.value.text,
-    '',
-    'Lees de video uitleg: https://eventshoot.nl/video-uitleg',
-    'Plan een gesprek: https://eventshoot.nl/kennismaken',
-    '',
-    'Rolf Trijber',
-    'Eventshoot.nl',
-  ].join('\n')
+  ]
+  if (resultId.value !== 'nog-niet') {
+    lines.push('', 'Start stap 1, de funnel: https://eventshoot.nl/video-uitleg?stap=1')
+  }
+  lines.push('', 'Rolf Trijber', 'Eventshoot.nl')
+  return lines.join('\n')
+}
+
+function rememberTest() {
+  try {
+    sessionStorage.setItem('eventshoot-video-zelftest', '1')
+  } catch {
+    /* private mode */
+  }
 }
 
 async function sendMail(to: string, subject: string, message: string) {
@@ -178,6 +185,7 @@ async function submit() {
   copyFailed.value = false
   if (!formOk.value || sending.value) return
   if (honeypot.value.trim()) {
+    rememberTest()
     step.value = 'result'
     scrollPanel()
     return
@@ -211,6 +219,7 @@ async function submit() {
     }
   }
   sending.value = false
+  rememberTest()
   step.value = 'result'
   scrollPanel()
 }
@@ -297,15 +306,16 @@ onMounted(() => {
         <h2>{{ result.title }}</h2>
         <p class="vz-lead">{{ result.text }}</p>
         <p v-if="copyFailed" class="vz-error">De kopie naar jouw e-mail kon niet worden verstuurd. Je uitslag staat hier wel.</p>
-        <ul v-if="zeroNotes.length" class="vz-notes">
-          <li v-for="item in zeroNotes" :key="item.id">
+        <ul v-if="resultId === 'bijna'" class="vz-notes">
+          <li v-for="item in gapNotes" :key="item.id">
             <p>{{ item.zeroNote }}</p>
-            <RouterLink :to="item.zeroHref">Lees dit na in de video uitleg</RouterLink>
           </li>
         </ul>
-        <div class="vz-actions">
-          <RouterLink class="btn btn--primary btn--lg" to="/video-uitleg">Lees de video uitleg</RouterLink>
-          <RouterLink class="btn btn--outline btn--lg" to="/kennismaken">Plan een gesprek</RouterLink>
+        <p v-if="resultId === 'nog-niet'" class="vz-home">
+          <RouterLink to="/">Terug naar de homepage</RouterLink>
+        </p>
+        <div v-else class="vz-actions">
+          <RouterLink class="btn btn--primary btn--lg" to="/video-uitleg?stap=1">Start stap 1: de funnel</RouterLink>
         </div>
       </section>
     </div>
@@ -435,9 +445,13 @@ onMounted(() => {
 }
 
 .vz-note a,
-.vz-notes a {
+.vz-home a {
   color: #fff;
   font-weight: 700;
+}
+
+.vz-home {
+  margin-top: 0.5rem;
 }
 
 .vz-hp {

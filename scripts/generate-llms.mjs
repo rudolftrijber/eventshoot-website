@@ -59,7 +59,6 @@ ${link('Eventvideo', `${BASE}/eventvideo`, 'Social aftermovies, corporate afterm
 ${link('Event Vodcast Recording', `${BASE}/diensten/event-vodcast-recording`, 'Ca. 40 branded video\'s uit één eventdag, voor € 3.725')}
 ${link('Event Vodcast Recording (EN)', `${BASE}/en/diensten/event-vodcast-recording`, 'About 40 branded videos from one event day, for € 3,725')}
 ${link('Soevereine video', `${BASE}/soevereinevideo`, 'Van opname tot bereik, met hosting in Europese datacenters')}
-${link('Video uitleg', `${BASE}/video-uitleg`, 'Waarom, wat, hoe en waar van B2B video, met gratis PDF\'s')}
 ${link('Video zelftest', `${BASE}/video-zelftest`, 'Zeven vragen: ben je klaar voor B2B video?')}
 ${link('IT Event Goudmijn', `${BASE}/it-event-goudmijn`, 'Gratis online workshop op 4 januari: een half jaar content uit één IT-event')}
 ${link('Werk / portfolio', `${BASE}/werk`, 'Selectie congressen, jaarcongressen en bedrijfsbijeenkomsten')}
