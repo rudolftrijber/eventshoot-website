@@ -214,7 +214,14 @@ onUnmounted(() => {
 
 <template>
   <main class="vu">
-    <VideoUitlegHero />
+    <VideoUitlegHero
+      title="Resultaten boeken met video"
+      text="In vijf stappen zie je hoe video werkt, wat ervoor nodig is en hoe je er nieuwe klanten mee wint."
+      primary-label="Begin bij stap 1"
+      primary-to="/video-uitleg?stap=1"
+      secondary-label="Plan een gesprek"
+      secondary-to="/kennismaken"
+    />
     <div class="container vu__inner">
       <p class="vu-progress__label">Stap {{ currentStep }} van 5</p>
       <div class="vu-progress" role="progressbar" :aria-valuenow="currentStep" aria-valuemin="1" aria-valuemax="5">

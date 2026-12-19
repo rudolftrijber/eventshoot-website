@@ -1,7 +1,21 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import OptimizedImage from '@/components/OptimizedImage.vue'
 
 const HERO = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/PAS_DenHaag_5_10_26-257.jpg'
+
+defineProps<{
+  title: string
+  text: string
+  primaryLabel: string
+  primaryTo?: string
+  secondaryLabel: string
+  secondaryTo: string
+}>()
+
+const emit = defineEmits<{
+  primary: []
+}>()
 </script>
 
 <template>
@@ -16,7 +30,13 @@ const HERO = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/PAS_DenHaag_5_10_26-257.jp
       <div class="vu-hero__overlay"></div>
     </div>
     <div class="container vu-hero__content">
-      <h1>Resultaten boeken met video</h1>
+      <h1>{{ title }}</h1>
+      <p>{{ text }}</p>
+      <div class="vu-hero__btns">
+        <RouterLink v-if="primaryTo" :to="primaryTo" class="btn btn--primary btn--lg">{{ primaryLabel }}</RouterLink>
+        <button v-else type="button" class="btn btn--primary btn--lg" @click="emit('primary')">{{ primaryLabel }}</button>
+        <RouterLink :to="secondaryTo" class="btn btn--outline btn--lg">{{ secondaryLabel }}</RouterLink>
+      </div>
     </div>
   </section>
 </template>
@@ -70,10 +90,33 @@ const HERO = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/PAS_DenHaag_5_10_26-257.jp
   line-height: 1.15;
 }
 
+.vu-hero__content p {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 2rem;
+  line-height: 1.75;
+}
+
+.vu-hero__btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 768px) {
   .vu-hero {
     aspect-ratio: unset;
     width: 100%;
+  }
+
+  .vu-hero__btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vu-hero__btns .btn {
+    width: 100%;
+    text-align: center;
   }
 }
 </style>

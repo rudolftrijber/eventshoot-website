@@ -60,7 +60,12 @@ function scrollPanel() {
 function start() {
   step.value = 'question'
   questionIndex.value = 0
-  scrollPanel()
+  nextTick(() => {
+    const el = panel.value
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY - 130
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+  })
 }
 
 function pick(answerIndex: number) {
@@ -304,15 +309,16 @@ onMounted(() => {
 
 <template>
   <main class="vz">
-    <VideoUitlegHero />
+    <VideoUitlegHero
+      title="Ben jij klaar voor B2B video?"
+      text="Video levert pas iets op als je het volhoudt. Zeven vragen, twee minuten, en je weet waar je staat."
+      primary-label="Start de test"
+      secondary-label="Liever direct sparren"
+      secondary-to="/kennismaken"
+      @primary="start"
+    />
     <div ref="panel" class="container vz__inner">
-      <header v-if="step === 'start'" class="vz-hero">
-        <h2>Ben jij klaar voor B2B video?</h2>
-        <p>Zeven vragen, twee minuten. Hoe eerlijker je antwoordt, hoe meer je eraan hebt.</p>
-        <button type="button" class="btn btn--primary btn--lg" @click="start">Start de test</button>
-      </header>
-
-      <section v-else-if="step === 'question'" class="vz-question" aria-live="polite">
+      <section v-if="step === 'question'" class="vz-question" aria-live="polite">
         <p class="vz-progress__label">Vraag {{ questionIndex + 1 }} van {{ QUESTIONS.length }}</p>
         <div class="vz-progress" role="progressbar" :aria-valuenow="questionIndex + 1" aria-valuemin="1" :aria-valuemax="QUESTIONS.length">
           <span :style="{ width: `${progress}%` }" />
@@ -371,7 +377,7 @@ onMounted(() => {
         </form>
       </section>
 
-      <section v-else class="vz-result">
+      <section v-else-if="step === 'result'" class="vz-result">
         <p class="vz-kicker">Je uitslag</p>
         <h2>{{ result.title }}</h2>
         <p class="vz-lead">{{ result.text }}</p>
