@@ -10,9 +10,10 @@ const HASH_TO_STEP: Record<string, number> = {
   '#long-short': 2,
   '#wat': 2,
   '#kringloop': 3,
-  '#waarom': 4,
-  '#redenen': 4,
-  '#zelftest': 4,
+  '#kennisbank': 4,
+  '#waarom': 5,
+  '#redenen': 5,
+  '#zelftest': 5,
 }
 
 const featured = [
@@ -125,10 +126,21 @@ const funnelAlt = 'Trechter van onbekend naar klant. Korte video\'s maken je zic
 const formatAlt = 'Verschil tussen short form en long form. Short form is een kort fragment voor LinkedIn. Long form is het hele gesprek, voor je eigen website.'
 const loopAlt = 'De videokringloop in zes stappen: strategie, productie, content, bereik, publiceren en traffic. Onder elke stap staat wie het doet. Valt er één stap weg, dan werkt video niet.'
 const reasonsAlt = 'Tien onderzoekscijfers waarom B2B video werkt, met bronnen als Brightcove, LinkedIn, DataReportal en Wyzowl.'
+const kennisAlt = 'Van kennisinterview naar kennisbank. De video en het transcript staan op je eigen website, vakmedia en shorts verwijzen ernaar, en AI kan je vinden omdat de tekst er staat.'
+
+const kennisSteps = [
+  { title: 'Kennisinterview of vodcast.', text: 'Jij deelt je kennis, met je eigen gezicht. Eén video is geen video: elke maand een nieuwe.' },
+  { title: 'Video en transcript.', text: 'Wat je zegt, staat zwart op wit.' },
+  { title: 'Eigen website.', text: 'De lange video met de tekst, de vragen en de antwoorden. Dit is je kennisbank, en die blijft van jou.' },
+  { title: 'Vakmedia.', text: 'Een artikel over jouw kennis. Een tweede plek die jou noemt.' },
+  { title: '4 à 5 shorts.', text: 'Op LinkedIn en YouTube. Elke short beantwoordt één vraag, met een link naar je eigen site. Zie het als de trailer: die mag rondgaan, de film houd je zelf.' },
+  { title: 'De blinde bibliothecaris.', text: 'AI kan niet kijken, alleen lezen. Hoe meer goede tekst van jou, hoe vaker AI jou vindt.' },
+  { title: 'Jouw naam in het antwoord.', text: 'Vraagt iemand AI om advies, dan is de kans groot dat jij genoemd wordt. Je bent een bron.' },
+]
 
 const route = useRoute()
 const router = useRouter()
-const moreOpen = ref({ funnel: false, formats: false, loop: false, reasons: false })
+const moreOpen = ref({ funnel: false, formats: false, loop: false, kennis: false, reasons: false })
 const lightbox = ref<{ src: string; alt: string } | null>(null)
 const dialogEl = ref<HTMLDialogElement | null>(null)
 const didTest = ref(false)
@@ -137,7 +149,7 @@ const currentStep = computed(() => {
   const fromHash = HASH_TO_STEP[route.hash]
   if (fromHash) return fromHash
   const raw = Number(route.query.stap)
-  if (raw >= 1 && raw <= 4) return raw
+  if (raw >= 1 && raw <= 5) return raw
   return 1
 })
 
@@ -172,7 +184,7 @@ watch(lightbox, async (value) => {
 })
 
 watch(currentStep, () => {
-  moreOpen.value = { funnel: false, formats: false, loop: false, reasons: false }
+  moreOpen.value = { funnel: false, formats: false, loop: false, kennis: false, reasons: false }
   window.scrollTo({ top: 0, behavior: 'auto' })
 })
 
@@ -202,9 +214,9 @@ onUnmounted(() => {
 <template>
   <main class="vu">
     <div class="container vu__inner">
-      <p class="vu-progress__label">Stap {{ currentStep }} van 4</p>
-      <div class="vu-progress" role="progressbar" :aria-valuenow="currentStep" aria-valuemin="1" aria-valuemax="4">
-        <span :style="{ width: `${(currentStep / 4) * 100}%` }" />
+      <p class="vu-progress__label">Stap {{ currentStep }} van 5</p>
+      <div class="vu-progress" role="progressbar" :aria-valuenow="currentStep" aria-valuemin="1" aria-valuemax="5">
+        <span :style="{ width: `${(currentStep / 5) * 100}%` }" />
       </div>
 
       <section v-if="currentStep === 1" class="vu-section">
@@ -331,6 +343,40 @@ onUnmounted(() => {
         </div>
       </section>
 
+      <section v-else-if="currentStep === 4" class="vu-section">
+        <h2>Van video naar kennisbank</h2>
+        <p class="vu-lead">Met elke video bouw je je kennisbank verder op. Dat levert op den duur resultaat op.</p>
+        <figure class="vu-figure">
+          <button type="button" class="vu-zoom" aria-label="Vergroot de tekening van video naar kennisbank" @click="openDrawing('/images/video-uitleg/stap-kennisbank.png', kennisAlt)">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="/opt/images/video-uitleg/stap-kennisbank.w800.webp 800w, /opt/images/video-uitleg/stap-kennisbank.w1200.webp 1200w, /opt/images/video-uitleg/stap-kennisbank.w1600.webp 1600w"
+                sizes="(max-width: 700px) 100vw, 900px"
+              />
+              <img src="/images/video-uitleg/stap-kennisbank.png" :alt="kennisAlt" width="1600" height="1133" loading="eager" decoding="async" />
+            </picture>
+          </button>
+          <figcaption>Klik op de tekening om hem groter te zien.</figcaption>
+        </figure>
+        <p>AI kan niet kijken, alleen lezen. Daarom zet je bij elk kennisinterview of elke vodcast het transcript als tekst op je eigen website. Zo word je een bron die AI kan vinden.</p>
+        <button type="button" class="vu-more" :aria-expanded="moreOpen.kennis" aria-controls="kennis-more" @click="moreOpen.kennis = !moreOpen.kennis">
+          {{ moreOpen.kennis ? 'Lees minder' : 'Lees meer' }}
+        </button>
+        <div id="kennis-more" class="vu-more__body" :hidden="!moreOpen.kennis">
+          <ol class="vu-steps">
+            <li v-for="(item, index) in kennisSteps" :key="item.title">
+              <span>{{ index + 1 }}</span>
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+              </div>
+            </li>
+          </ol>
+          <p class="vu-source">Bronnen: Aggarwal e.a., GEO: Generative Engine Optimization, KDD 2024 (Princeton). BrightEdge, YouTube in AI-zoekresultaten, 2025.</p>
+        </div>
+      </section>
+
       <section v-else class="vu-section">
         <h2>Klaar voor de volgende stap?</h2>
         <p>Je hebt nu gezien hoe video werkt, en wat ervoor nodig is. In een kort gesprek kijken we samen wat dit voor jouw bedrijf betekent.</p>
@@ -382,7 +428,7 @@ onUnmounted(() => {
 
       <div class="vu-steps-nav">
         <button v-if="currentStep > 1" type="button" class="btn btn--outline" @click="go(currentStep - 1)">Vorige stap</button>
-        <button v-if="currentStep < 4" type="button" class="btn btn--primary" @click="go(currentStep + 1)">Volgende stap</button>
+        <button v-if="currentStep < 5" type="button" class="btn btn--primary" @click="go(currentStep + 1)">Volgende stap</button>
       </div>
     </div>
 
@@ -549,6 +595,12 @@ onUnmounted(() => {
   color: var(--color-text-muted);
   font-size: 0.85rem;
   margin: 0.15rem 0 0.35rem;
+}
+
+.vu-source {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
 }
 
 .vu-cols {

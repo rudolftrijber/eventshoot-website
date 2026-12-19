@@ -69,6 +69,10 @@ function pick(answerIndex: number) {
     scrollPanel()
     return
   }
+  if (resultId.value === 'nog-niet') {
+    void showNogNiet()
+    return
+  }
   step.value = 'details'
   scrollPanel()
 }
@@ -130,6 +134,69 @@ function rolfMessage(when: string) {
   ].map(csvCell).join(';')
   lines.push(row)
   return lines.join('\n')
+}
+
+function anonymousMessage(when: string) {
+  const lines = [
+    'Video zelftest, Nog niet, anoniem',
+    '',
+    `Datum: ${when}`,
+    `Score: ${total.value} van 14`,
+    'Uitslag: Nog niet.',
+    '',
+  ]
+  QUESTIONS.forEach((item, index) => {
+    const answer = item.answers[chosen.value[index] ?? 0]!
+    lines.push(`${item.id}. ${item.title}`)
+    lines.push(`Antwoord: ${answer.label}`)
+    lines.push(`Punten: ${answer.points}`)
+    lines.push('')
+  })
+  const row = [
+    when,
+    '',
+    '',
+    '',
+    '',
+    String(total.value),
+    'Nog niet',
+    ...QUESTIONS.map((item, index) => item.answers[chosen.value[index] ?? 0]!.label),
+  ].map(csvCell).join(';')
+  lines.push(row)
+  return lines.join('\n')
+}
+
+async function showNogNiet() {
+  rememberTest()
+  step.value = 'result'
+  scrollPanel()
+  const when = stamp()
+  const subject = 'Video zelftest: Nog niet (anoniem)'
+  const message = anonymousMessage(when)
+  const zelftestId = import.meta.env.VITE_EMAILJS_ZELFTEST_TEMPLATE_ID as string | undefined
+  try {
+    if (zelftestId) {
+      await send(zelftestId, {
+        to_email: 'rolf@eventshoot.nl',
+        subject,
+        message,
+        from_name: 'Video zelftest',
+        from_email: 'rolf@eventshoot.nl',
+        reply_to: 'rolf@eventshoot.nl',
+      })
+    } else {
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined
+      if (!templateId) return
+      await send(templateId, {
+        from_name: 'Video zelftest',
+        from_email: 'rolf@eventshoot.nl',
+        phone: '',
+        message: `${subject}\n\n${message}`,
+      })
+    }
+  } catch {
+    /* De uitslag staat al op het scherm. */
+  }
 }
 
 function visitorMessage() {
@@ -265,7 +332,8 @@ onMounted(() => {
       </section>
 
       <section v-else-if="step === 'details'" class="vz-form">
-        <h2>Waar mogen we je uitslag naartoe sturen?</h2>
+        <h2>Je scoort goed.</h2>
+        <p class="vz-lead">Waar mogen we je uitslag en de vijf stappen naartoe sturen?</p>
         <form @submit.prevent="submit">
           <label>
             Naam

@@ -96,11 +96,11 @@ export const QUESTIONS: ZelftestQuestion[] = [
 export const RESULT_COPY: Record<ResultId, { title: string; text: string }> = {
   klaar: {
     title: 'Je bent er klaar voor.',
-    text: 'Je snapt dat video een lange adem vraagt, en je durft je gezicht te laten zien. Dat is precies wat werkt. We nemen je nu in vier stappen mee in hoe je met video nieuwe klanten wint.',
+    text: 'Je snapt dat video een lange adem vraagt, en je durft je gezicht te laten zien. Dat is precies wat werkt. We nemen je nu in vijf stappen mee in hoe je met video nieuwe klanten wint.',
   },
   bijna: {
     title: 'Bijna.',
-    text: 'De wil is er, maar op een paar punten zit nog een gat. Lees hieronder waar. Daarna nemen we je in vier stappen mee in hoe je met video nieuwe klanten wint.',
+    text: 'De wil is er, maar op een paar punten zit nog een gat. Lees hieronder waar. Daarna nemen we je in vijf stappen mee in hoe je met video nieuwe klanten wint.',
   },
   'nog-niet': {
     title: 'Nog niet.',
