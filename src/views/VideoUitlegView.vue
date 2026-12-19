@@ -222,7 +222,6 @@ onUnmounted(() => {
       </div>
 
       <section v-if="currentStep === 1" class="vu-section">
-        <h2>Hoe win je nieuwe klanten met video?</h2>
         <p class="vu-lead">Video levert alleen iets op als je het lang genoeg en regelmatig doet.</p>
         <figure class="vu-figure">
           <button type="button" class="vu-zoom" aria-label="Vergroot de tekening van de funnel" @click="openDrawing('/images/video-uitleg/hoe-funnel.png', funnelAlt)">

@@ -27,7 +27,7 @@ const HERO = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/PAS_DenHaag_5_10_26-257.jp
   aspect-ratio: 16 / 9;
   min-height: 420px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
 }
 
 .vu-hero__bg {
@@ -36,53 +36,44 @@ const HERO = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/PAS_DenHaag_5_10_26-257.jp
   overflow: hidden;
 }
 
-.vu-hero__bg :deep(picture),
-.vu-hero__bg :deep(img) {
+.vu-hero__bg :deep(picture) {
   display: block;
   width: 100%;
   height: 100%;
 }
 
 .vu-hero__bg :deep(img) {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 70% 32%;
 }
 
 .vu-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.28) 100%);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 100%);
 }
 
 .vu-hero__content {
   position: relative;
   z-index: 1;
+  width: 100%;
   padding-top: 8rem;
-  padding-bottom: 2.4rem;
-  max-width: 760px;
+  padding-bottom: 4rem;
+  max-width: 680px;
 }
 
 .vu-hero__content h1 {
-  margin: 0;
   font-size: clamp(1.75rem, 3.5vw, 3rem);
   font-weight: 800;
+  margin-bottom: 1.25rem;
   line-height: 1.15;
-  color: #fff;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .vu-hero {
     aspect-ratio: unset;
-    min-height: 460px;
-  }
-
-  .vu-hero__bg :deep(img) {
-    object-position: 74% 8%;
-  }
-
-  .vu-hero__content {
-    padding-top: 7.5rem;
-    padding-bottom: 1.6rem;
+    width: 100%;
   }
 }
 </style>
