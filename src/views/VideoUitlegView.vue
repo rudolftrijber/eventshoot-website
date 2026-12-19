@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
+import VideoUitlegHero from '@/components/VideoUitlegHero.vue'
 import { useSeo } from '@/composables/useSeo'
 
 const HASH_TO_STEP: Record<string, number> = {
@@ -213,6 +214,7 @@ onUnmounted(() => {
 
 <template>
   <main class="vu">
+    <VideoUitlegHero />
     <div class="container vu__inner">
       <p class="vu-progress__label">Stap {{ currentStep }} van 5</p>
       <div class="vu-progress" role="progressbar" :aria-valuenow="currentStep" aria-valuemin="1" aria-valuemax="5">
@@ -220,7 +222,7 @@ onUnmounted(() => {
       </div>
 
       <section v-if="currentStep === 1" class="vu-section">
-        <h1>Hoe win je nieuwe klanten met video?</h1>
+        <h2>Hoe win je nieuwe klanten met video?</h2>
         <p class="vu-lead">Video levert alleen iets op als je het lang genoeg en regelmatig doet.</p>
         <figure class="vu-figure">
           <button type="button" class="vu-zoom" aria-label="Vergroot de tekening van de funnel" @click="openDrawing('/images/video-uitleg/hoe-funnel.png', funnelAlt)">
@@ -383,21 +385,35 @@ onUnmounted(() => {
         <RouterLink class="btn btn--primary btn--lg" to="/kennismaken">Plan een gesprek</RouterLink>
 
         <div class="vu-reasons">
-          <h3>Waarom B2B video werkt</h3>
+          <h2>Waarom B2B video werkt</h2>
           <p>Uit onderzoek onder kopers, beslissers en marketeers.</p>
-          <ul class="vu-stats">
-            <li v-for="reason in featured" :key="reason.title">
-              <p class="vu-stat">{{ reason.stat }}</p>
-              <h3>{{ reason.title }}</h3>
-              <p>{{ reason.text }}</p>
-              <p class="vu-kicker">Bron: {{ reason.source }}</p>
-            </li>
-          </ul>
+          <figure class="vu-figure">
+            <button type="button" class="vu-zoom" aria-label="Vergroot de tekening met tien redenen" @click="openDrawing('/images/video-uitleg/waarom-10-redenen.png', reasonsAlt)">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="/opt/images/video-uitleg/waarom-10-redenen.w800.webp 800w, /opt/images/video-uitleg/waarom-10-redenen.w1200.webp 1200w, /opt/images/video-uitleg/waarom-10-redenen.w1600.webp 1600w"
+                  sizes="(max-width: 700px) 100vw, 900px"
+                />
+                <img src="/images/video-uitleg/waarom-10-redenen.png" :alt="reasonsAlt" width="1600" height="1133" loading="eager" decoding="async" />
+              </picture>
+            </button>
+            <figcaption>Klik op de tekening om hem groter te zien.</figcaption>
+          </figure>
+          <p class="vu-pdf">
+            <a href="/downloads/10-redenen-b2b-video.pdf" download>Download als PDF</a>
+          </p>
           <button type="button" class="vu-more" :aria-expanded="moreOpen.reasons" aria-controls="reasons-more" @click="moreOpen.reasons = !moreOpen.reasons">
-            {{ moreOpen.reasons ? 'Toon minder' : 'Toon alle 10' }}
+            {{ moreOpen.reasons ? 'Lees minder' : 'Lees meer' }}
           </button>
           <div id="reasons-more" class="vu-more__body" :hidden="!moreOpen.reasons">
             <ul class="vu-stats">
+              <li v-for="reason in featured" :key="reason.title">
+                <p class="vu-stat">{{ reason.stat }}</p>
+                <h3>{{ reason.title }}</h3>
+                <p>{{ reason.text }}</p>
+                <p class="vu-kicker">Bron: {{ reason.source }}</p>
+              </li>
               <li v-for="reason in moreReasons" :key="reason.title">
                 <p class="vu-stat">{{ reason.stat }}</p>
                 <h3>{{ reason.title }}</h3>
@@ -405,19 +421,6 @@ onUnmounted(() => {
                 <p class="vu-kicker">Bron: {{ reason.source }}</p>
               </li>
             </ul>
-            <figure class="vu-figure">
-              <button type="button" class="vu-zoom" aria-label="Vergroot de tekening met tien redenen" @click="openDrawing('/images/video-uitleg/waarom-10-redenen.png', reasonsAlt)">
-                <picture>
-                  <source
-                    type="image/webp"
-                    srcset="/opt/images/video-uitleg/waarom-10-redenen.w800.webp 800w, /opt/images/video-uitleg/waarom-10-redenen.w1200.webp 1200w, /opt/images/video-uitleg/waarom-10-redenen.w1600.webp 1600w"
-                    sizes="(max-width: 700px) 100vw, 900px"
-                  />
-                  <img src="/images/video-uitleg/waarom-10-redenen.png" :alt="reasonsAlt" width="1600" height="1133" loading="lazy" decoding="async" />
-                </picture>
-              </button>
-              <figcaption>Klik op de tekening om hem groter te zien.</figcaption>
-            </figure>
           </div>
         </div>
 
@@ -443,12 +446,22 @@ onUnmounted(() => {
 
 <style scoped>
 .vu {
-  padding: 8.5rem 0 4rem;
+  padding: 0 0 4rem;
   color: #fff;
 }
 
 .vu__inner {
   max-width: 980px;
+  padding-top: 1.6rem;
+}
+
+.vu-pdf {
+  margin: 0.2rem 0 1rem;
+}
+
+.vu-pdf a {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
 }
 
 .vu-progress__label {
@@ -721,10 +734,6 @@ onUnmounted(() => {
 }
 
 @media (max-width: 700px) {
-  .vu {
-    padding-top: 7.5rem;
-  }
-
   .vu-figure {
     width: 100vw;
     max-width: none;

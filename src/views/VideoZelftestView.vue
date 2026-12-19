@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import VideoUitlegHero from '@/components/VideoUitlegHero.vue'
 import { useSeo } from '@/composables/useSeo'
 import { useEmailJS } from '@/composables/useEmailJS'
 import {
@@ -303,9 +304,10 @@ onMounted(() => {
 
 <template>
   <main class="vz">
+    <VideoUitlegHero />
     <div ref="panel" class="container vz__inner">
       <header v-if="step === 'start'" class="vz-hero">
-        <h1>Ben jij klaar voor B2B video?</h1>
+        <h2>Ben jij klaar voor B2B video?</h2>
         <p>Zeven vragen, twee minuten. Hoe eerlijker je antwoordt, hoe meer je eraan hebt.</p>
         <button type="button" class="btn btn--primary btn--lg" @click="start">Start de test</button>
       </header>
@@ -392,15 +394,16 @@ onMounted(() => {
 
 <style scoped>
 .vz {
-  padding: 8.5rem 0 4rem;
+  padding: 0 0 4rem;
   color: #fff;
 }
 
 .vz__inner {
   max-width: 760px;
+  padding-top: 1.6rem;
 }
 
-.vz-hero h1,
+.vz-hero h2,
 .vz-question h2,
 .vz-form h2,
 .vz-result h2 {
@@ -574,10 +577,6 @@ onMounted(() => {
 }
 
 @media (max-width: 700px) {
-  .vz {
-    padding-top: 7.5rem;
-  }
-
   .vz-actions .btn {
     width: 100%;
   }
