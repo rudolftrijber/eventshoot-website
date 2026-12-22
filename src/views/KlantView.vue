@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import ClientPhotoLightbox from '@/components/ClientPhotoLightbox.vue'
+import OptimizedImage from '@/components/OptimizedImage.vue'
 import KlantVideoEmbed from '@/components/KlantVideoEmbed.vue'
 import type { KlantVideo } from '@/lib/videoEmbed'
 import { useSeo } from '@/composables/useSeo'
@@ -269,8 +270,15 @@ function onKeydown(e: KeyboardEvent) {
     <template v-else-if="klant">
       <section class="klant-hero" :class="{ 'klant-hero--top': !!klant.heroPosition }">
         <div class="klant-hero__bg">
+          <OptimizedImage
+            v-if="klant.heroImage && !klant.heroImage.startsWith('http')"
+            :src="klant.heroImage"
+            :alt="klant.title"
+            preset="hero"
+            :priority="true"
+          />
           <img
-            v-if="klant.heroImage"
+            v-else-if="klant.heroImage"
             :src="klant.heroImage"
             :alt="klant.title"
             :style="klant.heroPosition ? { objectPosition: klant.heroPosition } : undefined"
@@ -302,7 +310,13 @@ function onKeydown(e: KeyboardEvent) {
               class="klant-photo-item"
               @click="openLightbox(i)"
             >
-              <img :src="photo.thumbUrl" :alt="photo.filename" loading="lazy" />
+              <OptimizedImage
+                v-if="!photo.url.startsWith('http')"
+                :src="photo.url"
+                :alt="photo.filename"
+                preset="thumb"
+              />
+              <img v-else :src="photo.thumbUrl" :alt="photo.filename" loading="lazy" />
               <div class="klant-photo-item__meta">{{ photo.filename }}</div>
               <div class="klant-photo-item__hover">🔍</div>
             </div>
@@ -392,11 +406,30 @@ function onKeydown(e: KeyboardEvent) {
   inset: 0;
 }
 
+.klant-hero__bg :deep(.optimized-image),
+.klant-hero__bg :deep(.optimized-image__img),
 .klant-hero__bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center center;
+}
+
+.klant-hero--top {
+  min-height: calc(54vh + 7.25rem);
+}
+
+.klant-hero--top .klant-hero__bg {
+  top: 7.25rem;
+}
+
+.klant-hero--top .klant-hero__bg :deep(.optimized-image__img),
+.klant-hero--top .klant-hero__bg img {
+  object-position: center top;
+}
+
+.klant-hero--top .klant-hero__content {
+  padding-top: 9.5rem;
 }
 
 .klant-hero__overlay {
@@ -482,6 +515,7 @@ function onKeydown(e: KeyboardEvent) {
   margin-bottom: 0.75rem;
 }
 
+.klant-photo-item :deep(.optimized-image__img),
 .klant-photo-item img {
   width: 100%;
   height: auto;
@@ -489,6 +523,7 @@ function onKeydown(e: KeyboardEvent) {
   transition: transform 0.3s ease;
 }
 
+.klant-photo-item:hover :deep(.optimized-image__img),
 .klant-photo-item:hover img {
   transform: scale(1.03);
 }
@@ -574,9 +609,13 @@ function onKeydown(e: KeyboardEvent) {
 @media (max-width: 768px) {
   .klant-photos__grid { columns: 2; }
 
-  .klant-hero--top .klant-hero__bg img {
-    transform: translateY(88px) scale(1.22);
-    transform-origin: center top;
+  .klant-hero--top {
+    min-height: calc(62vh + 7.25rem);
+  }
+
+  .klant-hero--top .klant-hero__content {
+    padding-top: 8.5rem;
+    padding-bottom: 2.5rem;
   }
 }
 

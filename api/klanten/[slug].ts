@@ -55,6 +55,18 @@ function filenameFromPublicId(publicId: string, format: string) {
   return base.includes('.') ? base : `${base}.${format}`
 }
 
+function localThumbUrl(photoPath: string) {
+  if (!photoPath.startsWith('/') || photoPath.startsWith('http')) return photoPath
+  const dot = photoPath.lastIndexOf('.')
+  if (dot < 0) return photoPath
+  const optPath = `/opt${photoPath.slice(0, dot)}.w800.webp`
+  const candidates = [
+    join(process.cwd(), 'public', optPath),
+    join(process.cwd(), 'dist', optPath),
+  ]
+  return candidates.some(path => existsSync(path)) ? optPath : photoPath
+}
+
 function loadLocalPhotos(folder: string): KlantPhoto[] {
   const paths = [
     join(process.cwd(), 'public', 'def', folder, 'manifest.json'),
@@ -68,7 +80,7 @@ function loadLocalPhotos(folder: string): KlantPhoto[] {
       const filename = photoPath.split('/').pop() || photoPath
       return {
         url: photoPath,
-        thumbUrl: photoPath,
+        thumbUrl: localThumbUrl(photoPath),
         filename,
       }
     })

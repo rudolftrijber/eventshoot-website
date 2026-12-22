@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { optWebpSrc } from '@/lib/imageUrls'
 
 export interface LightboxPhoto {
   url: string
@@ -21,6 +22,19 @@ const emit = defineEmits<{
 const shareMenuOpen = ref(false)
 
 const current = computed(() => props.photos[props.index])
+
+const displaySrc = computed(() => {
+  const url = current.value?.url ?? ''
+  if (!url || url.startsWith('http')) return url
+  return optWebpSrc(url, 1920)
+})
+
+function onDisplayError(event: Event) {
+  const img = event.target as HTMLImageElement
+  if (current.value?.url && img.src !== current.value.url) {
+    img.src = current.value.url
+  }
+}
 
 const labels = computed(() => props.locale === 'en'
   ? {
@@ -99,7 +113,7 @@ watch(() => props.index, () => {
         >
           &#8249;
         </button>
-        <img :src="current.url" :alt="current.filename" />
+        <img :src="displaySrc" :alt="current.filename" @error="onDisplayError" />
         <button
           class="lightbox__next"
           type="button"
