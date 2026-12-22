@@ -268,7 +268,11 @@ function onKeydown(e: KeyboardEvent) {
     </div>
 
     <template v-else-if="klant">
-      <section class="klant-hero" :class="{ 'klant-hero--top': !!klant.heroPosition }">
+      <section
+        class="klant-hero"
+        :class="{ 'klant-hero--top': !!klant.heroPosition }"
+        :style="klant.heroPosition ? { '--hero-position': klant.heroPosition } : undefined"
+      >
         <div class="klant-hero__bg">
           <OptimizedImage
             v-if="klant.heroImage && !klant.heroImage.startsWith('http')"
@@ -425,7 +429,7 @@ function onKeydown(e: KeyboardEvent) {
 
 .klant-hero--top .klant-hero__bg :deep(.optimized-image__img),
 .klant-hero--top .klant-hero__bg img {
-  object-position: center top;
+  object-position: var(--hero-position, center top);
 }
 
 .klant-hero--top .klant-hero__content {
