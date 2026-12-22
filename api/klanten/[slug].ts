@@ -23,6 +23,7 @@ interface KlantConfig {
   cloudinaryFolder?: string
   localFolder?: string
   heroImage?: string
+  heroPosition?: string
   reversePhotos?: boolean
   eyebrow?: string
   locale?: 'nl' | 'en'
@@ -136,6 +137,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       eyebrow: config.eyebrow,
       locale: config.locale === 'en' ? 'en' : 'nl',
       heroImage,
+      heroPosition: config.heroPosition,
       urlPath: config.urlPath,
       videos: config.videos ?? [],
       photos,

@@ -23,6 +23,7 @@ interface KlantData {
   eyebrow?: string
   locale?: 'nl' | 'en'
   heroImage: string
+  heroPosition?: string
   urlPath?: string
   videos: KlantVideo[]
   photos: KlantPhoto[]
@@ -114,6 +115,7 @@ async function loadKlantFromStatic(slug: string): Promise<KlantData> {
   const config = await configRes.json() as Omit<KlantData, 'photos' | 'heroImage'> & {
     localFolder?: string
     heroImage?: string
+    heroPosition?: string
     reversePhotos?: boolean
     eyebrow?: string
     locale?: 'nl' | 'en'
@@ -135,6 +137,7 @@ async function loadKlantFromStatic(slug: string): Promise<KlantData> {
     eyebrow: config.eyebrow,
     locale: config.locale === 'en' ? 'en' : 'nl',
     heroImage: config.heroImage || photos[0]?.url || '',
+    heroPosition: config.heroPosition,
     urlPath: config.urlPath,
     videos: config.videos ?? [],
     photos,
@@ -264,9 +267,14 @@ function onKeydown(e: KeyboardEvent) {
     </div>
 
     <template v-else-if="klant">
-      <section class="klant-hero">
+      <section class="klant-hero" :class="{ 'klant-hero--top': !!klant.heroPosition }">
         <div class="klant-hero__bg">
-          <img v-if="klant.heroImage" :src="klant.heroImage" :alt="klant.title" />
+          <img
+            v-if="klant.heroImage"
+            :src="klant.heroImage"
+            :alt="klant.title"
+            :style="klant.heroPosition ? { objectPosition: klant.heroPosition } : undefined"
+          />
           <div class="klant-hero__overlay"></div>
         </div>
         <div class="container klant-hero__content">
@@ -565,6 +573,11 @@ function onKeydown(e: KeyboardEvent) {
 
 @media (max-width: 768px) {
   .klant-photos__grid { columns: 2; }
+
+  .klant-hero--top .klant-hero__bg img {
+    transform: translateY(88px) scale(1.22);
+    transform-origin: center top;
+  }
 }
 
 @media (max-width: 480px) {
