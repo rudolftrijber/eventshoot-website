@@ -25,7 +25,7 @@ const PAGES = [
     title: 'Contentmarketing voor je event | Eventshoot.nl',
     description:
       'Eén dag opnemen op je event, een jaar lang iedere week een post. Wij maken de content en plaatsen die ook als je dat wilt.',
-    image: `${BASE_URL}/eventshoot-95.jpg`,
+    image: `${BASE_URL}/DATA_EVENTSHOOT/SITE_IMAGES/NEW/DSR_SUMMIT_18_6_2026-79.jpg`,
     locale: 'nl_NL',
   },
   {
@@ -74,7 +74,7 @@ const PAGES = [
     title: 'Een jaar lang wekelijks zichtbaar | Eventshoot.nl',
     description:
       'Eén dag opnemen en 52 keer posten. Wij nemen één dag op bij je event. Daar maken we een jaar lang content van, video\'s, foto\'s en posts.',
-    image: `${BASE_URL}/eventshoot-84.jpg`,
+    image: `${BASE_URL}/DATA_EVENTSHOOT/SITE_IMAGES/NEW/_RG10413.jpg`,
     locale: 'nl_NL',
   },
   {

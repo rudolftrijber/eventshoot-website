@@ -138,6 +138,8 @@ const vodcastPackages = computed(() => [
     description: copy.value.perMonth,
     label: copy.value.ownMarketer,
     features: copy.value.vodcastSilver,
+    image: '/DATA_EVENTSHOOT/SITE_IMAGES/NEW/_RG10450.jpg',
+    imagePosition: '60% 50%',
     highlighted: false,
   },
   {
@@ -146,6 +148,8 @@ const vodcastPackages = computed(() => [
     description: copy.value.perMonth,
     label: copy.value.wePublish,
     features: copy.value.vodcastGold,
+    image: '/DATA_EVENTSHOOT/SITE_IMAGES/NEW/_RG10415.jpg',
+    imagePosition: '35% 50%',
     highlighted: true,
     badge: copy.value.recommended,
   },
@@ -158,6 +162,8 @@ const heroesPackages = computed(() => [
     description: copy.value.perMonth,
     label: copy.value.ownMarketer,
     features: copy.value.heroesSilver,
+    image: '/images/tarieven/contentgoudmijn-heroes.jpg',
+    imagePosition: '30% 50%',
     highlighted: false,
   },
   {
@@ -166,6 +172,8 @@ const heroesPackages = computed(() => [
     description: copy.value.perMonth,
     label: copy.value.wePublish,
     features: copy.value.heroesGold,
+    image: '/DATA_EVENTSHOOT/SITE_IMAGES/NEW/PAS_DenHaag_5_10_26-216.jpg',
+    imagePosition: '80% 50%',
     highlighted: true,
     badge: copy.value.recommended,
   },
@@ -176,7 +184,12 @@ const heroesPackages = computed(() => [
   <main>
     <section class="tarieven-hero">
       <div class="tarieven-hero__bg">
-        <OptimizedImage src="/eventshoot-84.jpg" alt="Eventfotografie tarieven Eventshoot.nl" preset="hero" :priority="true" />
+        <OptimizedImage
+          src="/DATA_EVENTSHOOT/SITE_IMAGES/NEW/_RG10413.jpg"
+          alt="Vodcastopname op locatie, met de technicus achter de regie"
+          preset="hero"
+          :priority="true"
+        />
         <div class="tarieven-hero__overlay"></div>
       </div>
       <div class="container tarieven-hero__content">
@@ -193,7 +206,7 @@ const heroesPackages = computed(() => [
       </div>
     </section>
 
-    <section class="packages section">
+    <section class="packages section section--blue">
       <div class="container">
         <h2 class="strip__title">{{ copy.vodcastTitle }}</h2>
         <div class="pricing-grid pricing-grid--year">
@@ -219,7 +232,7 @@ const heroesPackages = computed(() => [
       </div>
     </section>
 
-    <section class="closing section">
+    <section class="closing section closing--orange">
       <div class="container">
         <p class="closing__note">{{ copy.note }}</p>
         <div class="download-cta">
@@ -266,6 +279,7 @@ const heroesPackages = computed(() => [
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 60%;
 }
 
 .tarieven-hero__overlay {
@@ -322,6 +336,10 @@ const heroesPackages = computed(() => [
   margin: 0 0 2rem;
 }
 
+.closing--orange {
+  background: rgba(255, 140, 0, 0.42) !important;
+}
+
 .closing__note {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.65);
@@ -348,6 +366,10 @@ const heroesPackages = computed(() => [
 
 @media (max-width: 768px) {
   .tarieven-hero { aspect-ratio: unset; width: 100%; }
+
+  .tarieven-hero__bg :deep(img) {
+    object-position: 85% 60%;
+  }
 }
 
 @media (max-width: 900px) {

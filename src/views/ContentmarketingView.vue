@@ -104,8 +104,8 @@ const yieldItems = computed(() => [
     <section class="cm-hero">
       <div class="cm-hero__bg">
         <OptimizedImage
-          src="/eventshoot-95.jpg"
-          alt="Contentmarketing tijdens een zakelijk event"
+          src="/DATA_EVENTSHOOT/SITE_IMAGES/NEW/DSR_SUMMIT_18_6_2026-79.jpg"
+          alt="Camera filmt een volle zaal tijdens een zakelijk event"
           preset="hero"
           :priority="true"
         />
@@ -233,6 +233,7 @@ const yieldItems = computed(() => [
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 50%;
 }
 
 .cm-hero__overlay {
@@ -474,6 +475,10 @@ const yieldItems = computed(() => [
 
 @media (max-width: 768px) {
   .cm-hero { aspect-ratio: unset; width: 100%; }
+
+  .cm-hero__bg :deep(img) {
+    object-position: 75% 50%;
+  }
 
   .process__grid,
   .cm-yield__grid,

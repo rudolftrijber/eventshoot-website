@@ -1,19 +1,33 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { optWebpSrc } from '@/lib/imageUrls'
 
 const { t } = useI18n()
 
-defineProps<{
+const props = defineProps<{
   name: string
   price: string
   description: string
   features: string[]
   image?: string
+  imagePosition?: string
   highlighted?: boolean
   note?: string
   badge?: string
   label?: string
 }>()
+
+const cardImage = computed(() => {
+  if (!props.image) return ''
+  if (!props.imagePosition) return props.image
+  return optWebpSrc(props.image, 800)
+})
+
+function onCardImageError(event: Event) {
+  const img = event.target as HTMLImageElement
+  if (props.image && !img.src.endsWith(props.image)) img.src = props.image
+}
 </script>
 
 <template>
@@ -23,7 +37,13 @@ defineProps<{
     <div class="card__inner">
       <h3 class="card__name">{{ name }}</h3>
       <div v-if="image" class="card__img-wrap">
-        <img :src="image" :alt="name" class="card__img" />
+        <img
+          :src="cardImage"
+          :alt="name"
+          class="card__img"
+          :style="imagePosition ? { objectPosition: imagePosition } : undefined"
+          @error="onCardImageError"
+        />
       </div>
       <div class="card__price" :class="{ 'card__price--accent': highlighted }">{{ price }}</div>
       <p class="card__desc">{{ description }}</p>

@@ -81,6 +81,7 @@ async function run() {
 
   collectImages(join(PUBLIC, 'DATA_EVENTSHOOT'), []).forEach(p => images.add(p))
   collectImages(join(PUBLIC, 'images/vodcast'), []).forEach(p => images.add(p))
+  collectImages(join(PUBLIC, 'images/tarieven'), []).forEach(p => images.add(p))
   collectImages(join(PUBLIC, 'images/video-uitleg'), []).forEach(p => images.add(p))
   collectImages(join(PUBLIC, 'video'), []).forEach(p => images.add(p))
 
