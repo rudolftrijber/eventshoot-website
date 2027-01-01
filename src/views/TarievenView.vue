@@ -16,14 +16,14 @@ const isEnglish = computed(() => locale.value.startsWith('en'))
 
 const onepagerPdf = computed(() =>
   isEnglish.value
-    ? '/DATA_EVENTSHOOT/FILES/Eventpackages_pricing_2026_EN.pdf?v=5'
-    : '/DATA_EVENTSHOOT/FILES/Eventpakketten_prijzen_2026_NL.pdf?v=5',
+    ? '/DATA_EVENTSHOOT/FILES/Eventpakketten_tarieven_2027_EN.pdf'
+    : '/DATA_EVENTSHOOT/FILES/Eventpakketten_tarieven_2027.pdf',
 )
 
 const onepagerDownloadName = computed(() =>
   isEnglish.value
-    ? 'Eventpackages_pricing_2026_EN.pdf'
-    : 'Eventpakketten_prijzen_2026_NL.pdf',
+    ? 'Eventpakketten_tarieven_2027_EN.pdf'
+    : 'Eventpakketten_tarieven_2027.pdf',
 )
 
 const vodcastPdf = computed(() =>
@@ -32,8 +32,8 @@ const vodcastPdf = computed(() =>
 
 const vodcastDownloadName = computed(() =>
   isEnglish.value
-    ? 'Event_Vodcast_Recording_Pricing_EN.pdf'
-    : 'Event_Vodcast_Recording_Prijzen_NL.pdf',
+    ? 'Event_Vodcast_tarieven_2027_EN.pdf'
+    : 'Event_Vodcast_tarieven_2027.pdf',
 )
 
 usePageSeo('tarieven', { url: 'https://eventshoot.nl/tarieven' })

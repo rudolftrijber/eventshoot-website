@@ -57,6 +57,7 @@ ${link('Home', `${BASE}/`, 'Propositie, USP\'s, pakketten en reviews')}
 ${link('Eventfotografie', `${BASE}/eventfotografie`, 'Foto\'s voor LinkedIn, website en nieuwsbrief, binnen 48 uur')}
 ${link('Eventvideo', `${BASE}/eventvideo`, 'Social aftermovies, corporate aftermovies en interviews')}
 ${link('Event Vodcast Recording', `${BASE}/diensten/event-vodcast-recording`, 'Ca. 40 branded video\'s uit één eventdag, voor € 3.850')}
+${link('Contentmarketing', `${BASE}/diensten/contentmarketing`, 'Eén dag opnemen op je event, een jaar lang iedere week een post')}
 ${link('Event Vodcast Recording (EN)', `${BASE}/en/diensten/event-vodcast-recording`, 'About 40 branded videos from one event day, for € 3,850')}
 ${link('Soevereine video', `${BASE}/soevereinevideo`, 'Van opname tot bereik, met hosting in Europese datacenters')}
 ${link('Video zelftest', `${BASE}/video-zelftest`, 'Zeven vragen: ben je klaar voor B2B video?')}

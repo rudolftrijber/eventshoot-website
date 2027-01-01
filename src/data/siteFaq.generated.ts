@@ -730,5 +730,127 @@ export const siteFaqByPage: Record<FaqPageKey, FaqLangMap> = {
         "answer": "€ 3,850 for the full package. That is about 8 vodcasts of about 20 minutes and a BTS of the vodcast day. Together about 41 videos, about € 90 per video. Excl. travel and accommodation costs and VAT."
       }
     ]
+  },
+  "contentmarketing": {
+    "nl": [
+      {
+        "_id": "faq-contentmarketing-1",
+        "question": "Wat is contentmarketing van je event?",
+        "answer": "Je gebruikt de gesprekken, video's en foto's van je event om een jaar lang kennis te delen. Zo blijf je zichtbaar, ook als het event voorbij is."
+      },
+      {
+        "_id": "faq-contentmarketing-2",
+        "question": "Wij hebben geen marketeer. Kan het dan ook?",
+        "answer": "Ja. Bij Goud plaatsen wij de content voor je."
+      },
+      {
+        "_id": "faq-contentmarketing-3",
+        "question": "Hoeveel tijd kost het ons?",
+        "answer": "De opnames doen we op één dag, op je event. Daarna maken wij de content, de postagenda en de postteksten."
+      },
+      {
+        "_id": "faq-contentmarketing-4",
+        "question": "Wat kost het?",
+        "answer": "Vanaf € 525 gemiddeld per maand, met een jaarcontract. Exclusief btw, reisuren en reiskosten."
+      },
+      {
+        "_id": "faq-contentmarketing-5",
+        "question": "Gebruiken jullie AI?",
+        "answer": "Niet voor de beelden, die zijn altijd echt opgenomen. Bij de nabewerking, zoals ondertiteling, gebruiken we wel AI."
+      }
+    ],
+    "en": [
+      {
+        "_id": "faq-contentmarketing-1",
+        "question": "What is content marketing from your event?",
+        "answer": "You use the conversations, videos and photos from your event to share knowledge for a year. That way you stay visible, even after the event is over."
+      },
+      {
+        "_id": "faq-contentmarketing-2",
+        "question": "We don't have a marketer. Is that still possible?",
+        "answer": "Yes. With Goud we publish the content for you."
+      },
+      {
+        "_id": "faq-contentmarketing-3",
+        "question": "How much time does it take us?",
+        "answer": "We record on one day, at your event. After that we make the content, the posting calendar and the post texts."
+      },
+      {
+        "_id": "faq-contentmarketing-4",
+        "question": "What does it cost?",
+        "answer": "From € 525 on average per month, with an annual contract. Excluding VAT, travel hours and travel costs."
+      },
+      {
+        "_id": "faq-contentmarketing-5",
+        "question": "Do you use AI?",
+        "answer": "Not for the visuals, those are always genuinely recorded. In post-production, such as subtitling, we do use AI."
+      }
+    ]
+  },
+  "tarieven-per-jaar": {
+    "nl": [
+      {
+        "_id": "faq-tarieven-per-jaar-1",
+        "question": "Wat is het verschil tussen Vodcast en Heroes?",
+        "answer": "Bij Vodcast nemen we circa 8 tafelgesprekken op. Bij Heroes maken we circa 30 korte interviews en twee aftermovies."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-2",
+        "question": "Wat is het verschil tussen Zilver en Goud?",
+        "answer": "Bij Zilver plaatst je eigen marketeer de content. Bij Goud doen wij dat voor je."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-3",
+        "question": "Hoe werkt de betaling?",
+        "answer": "Voor de opnamedag betaal je 50% vooraf en 50% na de opname. De rest betaal je per maand."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-4",
+        "question": "Stopt het contract na een jaar vanzelf?",
+        "answer": "Nee. Het contract wordt automatisch verlengd. De opzegtermijn is 3 maanden."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-5",
+        "question": "Wat is niet inbegrepen?",
+        "answer": "Btw, reisuren en reiskosten. Een leaderpack met intro, outro, bumper en naambalk kost eenmalig € 925."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-6",
+        "question": "Kan ik de vodcasts ook als podcast gebruiken?",
+        "answer": "Ja. De audio is ook geschikt voor Spotify en Apple Podcasts."
+      }
+    ],
+    "en": [
+      {
+        "_id": "faq-tarieven-per-jaar-1",
+        "question": "What is the difference between Vodcast and Heroes?",
+        "answer": "With Vodcast we record about 8 table conversations. With Heroes we make about 30 short interviews and two aftermovies."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-2",
+        "question": "What is the difference between Zilver and Goud?",
+        "answer": "With Zilver your own marketer publishes the content. With Goud we do that for you."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-3",
+        "question": "How does payment work?",
+        "answer": "For the recording day you pay 50% in advance and 50% after the recording. The rest you pay per month."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-4",
+        "question": "Does the contract stop automatically after a year?",
+        "answer": "No. The contract is renewed automatically. The notice period is 3 months."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-5",
+        "question": "What is not included?",
+        "answer": "VAT, travel hours and travel costs. A leaderpack with intro, outro, bumper and name bar costs a one-time € 925."
+      },
+      {
+        "_id": "faq-tarieven-per-jaar-6",
+        "question": "Can I also use the vodcasts as a podcast?",
+        "answer": "Yes. The audio is also suitable for Spotify and Apple Podcasts."
+      }
+    ]
   }
 } as Record<FaqPageKey, FaqLangMap>

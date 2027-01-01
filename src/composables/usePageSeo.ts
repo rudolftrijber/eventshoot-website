@@ -18,6 +18,7 @@ export type PageSeoKey =
   | 'privacy'
   | 'gallery'
   | 'eventVodcast'
+  | 'contentmarketing'
 
 type PageSeoOptions = {
   url?: string | (() => string)

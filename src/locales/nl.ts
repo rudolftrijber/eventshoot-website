@@ -7,6 +7,7 @@ export default {
     photography: 'Eventfotografie',
     video: 'Eventvideo',
     vodcast: 'Event Vodcast Recording',
+    contentmarketing: 'Contentmarketing',
     forWho: 'Voor wie',
     associations: 'Brancheverenigingen',
     agencies: 'Eventbureaus & DMC\'s',
@@ -102,6 +103,10 @@ export default {
       title: 'Event Vodcast Recording | Eventshoot.nl',
       description: 'Ca. 40 branded video\'s uit één eventdag, voor € 3.850. Ca. 8 vodcasts van ca. 20 minuten en een BTS. Geen studio, geen cameraploeg.',
     },
+    contentmarketing: {
+      title: 'Contentmarketing voor je event | Eventshoot.nl',
+      description: 'Eén dag opnemen op je event, een jaar lang iedere week een post. Wij maken de content en plaatsen die ook als je dat wilt.',
+    },
   },
   belRolf: {
     title: 'Vragen? Bel Rolf.',
@@ -194,7 +199,7 @@ export default {
     vodcastWhatTitle: 'Pakket',
     vodcastFeature1: 'Volledige meercamera-opname en schakeling op locatie',
     vodcastFeature2: 'Post-productie, branded elementen en ondertiteling van de korte video\'s.',
-    vodcastFeature3: 'Audio ook direct bruikbaar voor Spotify en Apple Podcasts',
+    vodcastFeature3: 'Audio ook geschikt voor Spotify en Apple Podcasts.',
     vodcastFeature4: 'Online viewer inbegrepen.',
     vodcastPriceLine1: 'Circa 8x lange video\'s van 15 tot 25 minuten.',
     vodcastPriceAmount1: '',

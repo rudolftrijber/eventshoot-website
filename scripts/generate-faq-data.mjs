@@ -23,6 +23,8 @@ const PAGE_KEYS = [
   'voor-hotels',
   'voor-bedrijven',
   'event-vodcast-recording',
+  'contentmarketing',
+  'tarieven-per-jaar',
 ]
 
 function parseLine(line) {

@@ -12,15 +12,23 @@ const termsUrl = computed(() =>
     : '/DATA_EVENTSHOOT/FILES/algemene_voorwaarden_eventshoot.pdf'
 )
 
-const pagesLinks = computed(() => [
-  { to: '/eventfotografie', label: t('nav.photography') },
-  { to: '/eventvideo', label: t('nav.video') },
-  { to: vodcastPath(locale.value), label: t('nav.vodcast') },
-  { to: '/werk', label: t('nav.work') },
-  { to: '/tarieven', label: t('nav.pricing') },
-  { to: '/over-rolf', label: t('nav.aboutRolf') },
-  { to: '/kennismaken', label: t('nav.contact') },
-])
+const pagesLinks = computed(() => {
+  const links = [
+    { to: '/eventfotografie', label: t('nav.photography') },
+    { to: '/eventvideo', label: t('nav.video') },
+    { to: vodcastPath(locale.value), label: t('nav.vodcast') },
+  ]
+  if (!locale.value.startsWith('en')) {
+    links.push({ to: '/diensten/contentmarketing', label: t('nav.contentmarketing') })
+  }
+  links.push(
+    { to: '/werk', label: t('nav.work') },
+    { to: '/tarieven', label: t('nav.pricing') },
+    { to: '/over-rolf', label: t('nav.aboutRolf') },
+    { to: '/kennismaken', label: t('nav.contact') },
+  )
+  return links
+})
 
 const forWhoLinks = computed(() => [
   { to: '/voor/brancheverenigingen', label: t('footer.linkAssociations') },

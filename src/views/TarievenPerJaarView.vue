@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import PricingCard from '@/components/PricingCard.vue'
 import OptimizedImage from '@/components/OptimizedImage.vue'
+import FaqBlock from '@/components/FaqBlock.vue'
 import { useSeo } from '@/composables/useSeo'
 
 const { locale } = useI18n()
@@ -35,6 +36,7 @@ const copy = computed(() =>
           'About 8x long videos',
           'About 30x short videos',
           '50 to 100 impression photos',
+          'Audio also suitable for Spotify and Apple Podcasts',
           'Social media posting calendar',
           'Photo and video post texts',
         ],
@@ -84,6 +86,7 @@ const copy = computed(() =>
           'Circa 8x lange video\'s',
           'Circa 30x korte video\'s',
           '50 tot 100 impressiefoto\'s',
+          'Audio ook geschikt voor Spotify en Apple Podcasts',
           'Social media postagenda',
           'Foto- en videopostteksten',
         ],
@@ -125,7 +128,7 @@ watch(
   { immediate: true },
 )
 
-const yearPdf = '/DATA_EVENTSHOOT/FILES/Contentgoudmijn_compleet.pdf'
+const yearPdf = '/DATA_EVENTSHOOT/FILES/Contentgoudmijn_compleet.pdf?v=2'
 const yearDownloadName = 'Contentgoudmijn_compleet.pdf'
 
 const vodcastPackages = computed(() => [
@@ -233,6 +236,8 @@ const heroesPackages = computed(() => [
         </div>
       </div>
     </section>
+
+    <FaqBlock page="tarieven-per-jaar" />
   </main>
 </template>
 

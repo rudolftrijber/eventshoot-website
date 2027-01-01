@@ -494,6 +494,85 @@ const faqs = [
     qEn: 'What does Event Vodcast Recording cost?',
     aEn: '€ 3,850 for the full package. That is about 8 vodcasts of about 20 minutes and a BTS of the vodcast day. Together about 40 videos. Excl. travel and accommodation costs and VAT.',
   },
+  // ── CONTENTMARKETING (5) ──────────────────────────────────────────────────
+  {
+    page: 'contentmarketing', category: 'contentmarketing', order: 1,
+    qNl: 'Wat is contentmarketing van je event?',
+    aNl: 'Je gebruikt de gesprekken, video\'s en foto\'s van je event om een jaar lang kennis te delen. Zo blijf je zichtbaar, ook als het event voorbij is.',
+    qEn: 'What is content marketing from your event?',
+    aEn: 'You use the conversations, videos and photos from your event to share knowledge for a year. That way you stay visible, even after the event is over.',
+  },
+  {
+    page: 'contentmarketing', category: 'contentmarketing', order: 2,
+    qNl: 'Wij hebben geen marketeer. Kan het dan ook?',
+    aNl: 'Ja. Bij Goud plaatsen wij de content voor je.',
+    qEn: 'We don\'t have a marketer. Is that still possible?',
+    aEn: 'Yes. With Goud we publish the content for you.',
+  },
+  {
+    page: 'contentmarketing', category: 'contentmarketing', order: 3,
+    qNl: 'Hoeveel tijd kost het ons?',
+    aNl: 'De opnames doen we op één dag, op je event. Daarna maken wij de content, de postagenda en de postteksten.',
+    qEn: 'How much time does it take us?',
+    aEn: 'We record on one day, at your event. After that we make the content, the posting calendar and the post texts.',
+  },
+  {
+    page: 'contentmarketing', category: 'contentmarketing', order: 4,
+    qNl: 'Wat kost het?',
+    aNl: 'Vanaf € 525 gemiddeld per maand, met een jaarcontract. Exclusief btw, reisuren en reiskosten.',
+    qEn: 'What does it cost?',
+    aEn: 'From € 525 on average per month, with an annual contract. Excluding VAT, travel hours and travel costs.',
+  },
+  {
+    page: 'contentmarketing', category: 'contentmarketing', order: 5,
+    qNl: 'Gebruiken jullie AI?',
+    aNl: 'Niet voor de beelden, die zijn altijd echt opgenomen. Bij de nabewerking, zoals ondertiteling, gebruiken we wel AI.',
+    qEn: 'Do you use AI?',
+    aEn: 'Not for the visuals, those are always genuinely recorded. In post-production, such as subtitling, we do use AI.',
+  },
+  // ── TARIEVEN PER JAAR (6) ─────────────────────────────────────────────────
+  {
+    page: 'tarieven-per-jaar', category: 'tarieven', order: 1,
+    qNl: 'Wat is het verschil tussen Vodcast en Heroes?',
+    aNl: 'Bij Vodcast nemen we circa 8 tafelgesprekken op. Bij Heroes maken we circa 30 korte interviews en twee aftermovies.',
+    qEn: 'What is the difference between Vodcast and Heroes?',
+    aEn: 'With Vodcast we record about 8 table conversations. With Heroes we make about 30 short interviews and two aftermovies.',
+  },
+  {
+    page: 'tarieven-per-jaar', category: 'tarieven', order: 2,
+    qNl: 'Wat is het verschil tussen Zilver en Goud?',
+    aNl: 'Bij Zilver plaatst je eigen marketeer de content. Bij Goud doen wij dat voor je.',
+    qEn: 'What is the difference between Zilver and Goud?',
+    aEn: 'With Zilver your own marketer publishes the content. With Goud we do that for you.',
+  },
+  {
+    page: 'tarieven-per-jaar', category: 'tarieven', order: 3,
+    qNl: 'Hoe werkt de betaling?',
+    aNl: 'Voor de opnamedag betaal je 50% vooraf en 50% na de opname. De rest betaal je per maand.',
+    qEn: 'How does payment work?',
+    aEn: 'For the recording day you pay 50% in advance and 50% after the recording. The rest you pay per month.',
+  },
+  {
+    page: 'tarieven-per-jaar', category: 'tarieven', order: 4,
+    qNl: 'Stopt het contract na een jaar vanzelf?',
+    aNl: 'Nee. Het contract wordt automatisch verlengd. De opzegtermijn is 3 maanden.',
+    qEn: 'Does the contract stop automatically after a year?',
+    aEn: 'No. The contract is renewed automatically. The notice period is 3 months.',
+  },
+  {
+    page: 'tarieven-per-jaar', category: 'tarieven', order: 5,
+    qNl: 'Wat is niet inbegrepen?',
+    aNl: 'Btw, reisuren en reiskosten. Een leaderpack met intro, outro, bumper en naambalk kost eenmalig € 925.',
+    qEn: 'What is not included?',
+    aEn: 'VAT, travel hours and travel costs. A leaderpack with intro, outro, bumper and name bar costs a one-time € 925.',
+  },
+  {
+    page: 'tarieven-per-jaar', category: 'tarieven', order: 6,
+    qNl: 'Kan ik de vodcasts ook als podcast gebruiken?',
+    aNl: 'Ja. De audio is ook geschikt voor Spotify en Apple Podcasts.',
+    qEn: 'Can I also use the vodcasts as a podcast?',
+    aEn: 'Yes. The audio is also suitable for Spotify and Apple Podcasts.',
+  },
 ]
 
 const HEADERS = [

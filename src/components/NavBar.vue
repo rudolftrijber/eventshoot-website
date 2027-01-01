@@ -73,11 +73,17 @@ onUnmounted(() => {
   document.removeEventListener('mousedown', onDocClick)
 })
 
-const diensten = computed(() => [
-  { label: t('nav.photography'), to: '/eventfotografie' },
-  { label: t('nav.video'), to: '/eventvideo' },
-  { label: t('nav.vodcast'), to: vodcastPath(locale.value) },
-])
+const diensten = computed(() => {
+  const items = [
+    { label: t('nav.photography'), to: '/eventfotografie' },
+    { label: t('nav.video'), to: '/eventvideo' },
+    { label: t('nav.vodcast'), to: vodcastPath(locale.value) },
+  ]
+  if (!locale.value.startsWith('en')) {
+    items.push({ label: t('nav.contentmarketing'), to: '/diensten/contentmarketing' })
+  }
+  return items
+})
 const voorWie = computed(() => [
   { label: t('nav.associations'), to: '/voor/brancheverenigingen' },
   { label: t('nav.agencies'), to: '/voor/eventbureaus' },

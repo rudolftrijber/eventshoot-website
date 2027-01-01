@@ -21,6 +21,14 @@ const PAGES = [
     locale: 'nl_NL',
   },
   {
+    path: '/diensten/contentmarketing',
+    title: 'Contentmarketing voor je event | Eventshoot.nl',
+    description:
+      'Eén dag opnemen op je event, een jaar lang iedere week een post. Wij maken de content en plaatsen die ook als je dat wilt.',
+    image: `${BASE_URL}/eventshoot-95.jpg`,
+    locale: 'nl_NL',
+  },
+  {
     path: '/video-zelftest',
     title: 'Ben jij klaar voor B2B video? Doe de zelftest | Eventshoot.nl',
     description:
