@@ -17,6 +17,7 @@ const router = createRouter({
     { path: '/werk', name: 'werk', component: () => import('../views/WerkView.vue') },
     { path: '/werk/:slug', redirect: '/werk' },
     { path: '/tarieven', name: 'tarieven', component: () => import('../views/TarievenView.vue') },
+    { path: '/tarieven/per-jaar', name: 'tarieven-per-jaar', component: () => import('../views/TarievenPerJaarView.vue') },
     { path: '/eventkennis', name: 'eventkennis', component: () => import('../views/EventkennisView.vue') },
     { path: '/eventkennis/:slug', name: 'eventkennis-artikel', component: () => import('../views/EventkennisArtikelView.vue') },
     { path: '/en/event-knowledge', redirect: '/eventkennis' },

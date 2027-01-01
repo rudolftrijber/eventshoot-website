@@ -84,6 +84,11 @@ const voorWie = computed(() => [
   { label: t('nav.hotels'), to: '/voor/hotels' },
   { label: t('nav.companies'), to: '/voor/bedrijven' },
 ])
+const tarievenItems = computed(() => [
+  { label: t('nav.pricingPerEvent'), to: '/tarieven' },
+  { label: t('nav.pricingPerYear'), to: '/tarieven/per-jaar' },
+])
+const tarievenActive = computed(() => route.path === '/tarieven' || route.path.startsWith('/tarieven/'))
 </script>
 
 <template>
@@ -127,7 +132,18 @@ const voorWie = computed(() => [
           <RouterLink to="/werk" class="navbar__link" :class="{ 'navbar__link--active': route.path.startsWith('/werk') }" @click="closeMenu">{{ t('nav.work') }}</RouterLink>
 
           <!-- Tarieven -->
-          <RouterLink to="/tarieven" class="navbar__link" :class="{ 'navbar__link--active': route.path === '/tarieven' }" @click="closeMenu">{{ t('nav.pricing') }}</RouterLink>
+          <div
+            class="dd"
+            @mouseenter="onMouseEnter('tarieven')"
+            @mouseleave="onMouseLeave"
+          >
+            <button class="navbar__link dd__trigger" :class="{ 'navbar__link--active': tarievenActive }" @click="toggleSection('tarieven')">
+              {{ t('nav.pricing') }} <span class="dd__arrow">▾</span>
+            </button>
+            <div class="dd__panel" :class="{ 'dd__panel--open': expanded === 'tarieven' }">
+              <RouterLink v-for="item in tarievenItems" :key="item.to" :to="item.to" class="dd__link" @click="closeMenu">{{ item.label }}</RouterLink>
+            </div>
+          </div>
 
           <!-- Eventkennis (alleen NL) -->
           <RouterLink

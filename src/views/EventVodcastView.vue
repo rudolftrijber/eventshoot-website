@@ -12,6 +12,7 @@ import SectionHeading from '@/components/SectionHeading.vue'
 import FaqBlock from '@/components/FaqBlock.vue'
 import { usePageSeo } from '@/composables/usePageSeo'
 import {
+  SHOW_PRICE_PDF_DOWNLOADS,
   SHOW_VODCAST_INVESTMENT,
   VODCAST_GALLERY,
   VODCAST_HERO,
@@ -146,6 +147,7 @@ onUnmounted(() => {
         <div class="vod-hero__btns">
           <a href="tel:+31625177728" class="btn btn--primary btn--lg">{{ t('vodcast.ctaCall') }}</a>
           <a
+            v-if="SHOW_PRICE_PDF_DOWNLOADS"
             :href="onepagerPdf"
             class="btn btn--outline btn--lg"
             target="_blank"
@@ -228,7 +230,7 @@ onUnmounted(() => {
     </div>
 
     <!-- 7. Download-strook -->
-    <section class="vod-download">
+    <section v-if="SHOW_PRICE_PDF_DOWNLOADS" class="vod-download">
       <div class="container vod-download__inner">
         <h2>{{ t('vodcast.downloadTitle') }}</h2>
         <a

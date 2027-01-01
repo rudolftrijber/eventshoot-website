@@ -9,6 +9,9 @@
 /** Zet op true om de investeringsstrook publiek te tonen. Rolf beslist nog. */
 export const SHOW_VODCAST_INVESTMENT = false
 
+/** Zet op true als de nieuwe prijs-PDF's klaarstaan. */
+export const SHOW_PRICE_PDF_DOWNLOADS = false
+
 export const VODCAST_PATH_NL = '/diensten/event-vodcast-recording'
 export const VODCAST_PATH_EN = '/en/diensten/event-vodcast-recording'
 

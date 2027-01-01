@@ -8,7 +8,7 @@ import UspGrid from '@/components/UspGrid.vue'
 import FaqBlock from '@/components/FaqBlock.vue'
 import OptimizedImage from '@/components/OptimizedImage.vue'
 import { usePageSeo } from '@/composables/usePageSeo'
-import { VODCAST_ONEPAGER_EN, VODCAST_ONEPAGER_NL, vodcastPath } from '@/data/vodcastPage'
+import { SHOW_PRICE_PDF_DOWNLOADS, VODCAST_ONEPAGER_EN, VODCAST_ONEPAGER_NL, vodcastPath } from '@/data/vodcastPage'
 
 const { t, locale } = useI18n()
 
@@ -38,32 +38,106 @@ const vodcastDownloadName = computed(() =>
 
 usePageSeo('tarieven', { url: 'https://eventshoot.nl/tarieven' })
 
-const packages = computed(() => [
-  {
-    name: 'Highlight',
-    price: '€975',
-    description: t('pkg.highlightDesc'),
-    features: [t('pkg.f4uur'), t('pkg.f100foto'), t('pkg.fSocial'), t('pkg.fDeliverySplit')],
-    image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/PHOTO.png',
-    highlighted: false,
-  },
-  {
-    name: 'Headline',
-    price: '€2.575',
-    description: t('pkg.headlineDesc'),
-    features: [t('pkg.f8uur2crew'), t('pkg.f150foto'), t('pkg.fSocial'), t('pkg.fCorporate'), t('pkg.fInterviews'), t('pkg.fDeliverySplit')],
-    image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/VIDEO.png',
-    highlighted: true,
-  },
-  {
-    name: 'Heroes',
-    price: '€3.625',
-    description: t('pkg.heroesDesc'),
-    features: [t('pkg.f10uur3crew'), t('pkg.f200foto'), t('pkg.fSocial'), t('pkg.fCorporate'), t('pkg.fInterviewsHeroes'), t('pkg.fDeliverySplit')],
-    image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/INTERVIEWS.png',
-    highlighted: false,
-  },
-])
+const packages = computed(() => {
+  if (!isEnglish.value) {
+    return [
+      {
+        name: 'Highlight',
+        price: '€975',
+        description: t('pkg.highlightDesc'),
+        features: [
+          '4 uur aanwezig, 1 crew.',
+          '50 tot 100 impressiefoto\'s.',
+          '1x korte aftermovie.',
+          'Foto\'s en aftermovie binnen 48 uur op werkdagen.',
+        ],
+        image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/PHOTO.png',
+        highlighted: false,
+      },
+      {
+        name: 'Headline',
+        price: '€2.825',
+        description: t('pkg.headlineDesc'),
+        features: [
+          '8 uur aanwezig, 2 crew.',
+          '100 tot 150 impressiefoto\'s.',
+          '2x aftermovies (één korte en één wat langere).',
+          'Circa 20x video-interviews.',
+          'Foto\'s en aftermovies binnen 48 uur op werkdagen, interviews binnen 5 werkdagen.',
+        ],
+        image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/VIDEO.png',
+        highlighted: true,
+      },
+      {
+        name: 'Heroes',
+        price: '€3.950',
+        description: t('pkg.heroesDesc'),
+        features: [
+          '10 uur aanwezig, 3 crew.',
+          '150 tot 200 impressiefoto\'s.',
+          '2x aftermovies (één korte en één wat langere).',
+          'Circa 30x video-interviews.',
+          'Foto\'s en aftermovies binnen 48 uur op werkdagen, interviews binnen 5 werkdagen.',
+        ],
+        image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/INTERVIEWS.png',
+        highlighted: false,
+      },
+    ]
+  }
+
+  return [
+    {
+      name: 'Highlight',
+      price: '€975',
+      description: t('pkg.highlightDesc'),
+      features: [
+        '4 hours present, 1 crew.',
+        '50 to 100 impression photos.',
+        '1x short aftermovie.',
+        'Photos and aftermovie within 48 hours on working days.',
+      ],
+      image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/PHOTO.png',
+      highlighted: false,
+    },
+    {
+      name: 'Headline',
+      price: '€2.825',
+      description: t('pkg.headlineDesc'),
+      features: [
+        '8 hours present, 2 crew.',
+        '100 to 150 impression photos.',
+        '2x aftermovies (one short and one a bit longer).',
+        'About 20x video interviews.',
+        'Photos and aftermovies within 48 hours on working days, interviews within 5 working days.',
+      ],
+      image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/VIDEO.png',
+      highlighted: true,
+    },
+    {
+      name: 'Heroes',
+      price: '€3.950',
+      description: t('pkg.heroesDesc'),
+      features: [
+        '10 hours present, 3 crew.',
+        '150 to 200 impression photos.',
+        '2x aftermovies (one short and one a bit longer).',
+        'About 30x video interviews.',
+        'Photos and aftermovies within 48 hours on working days, interviews within 5 working days.',
+      ],
+      image: '/DATA_EVENTSHOOT/SITE_IMAGES/PRIJZEN/INTERVIEWS.png',
+      highlighted: false,
+    },
+  ]
+})
+
+const vodcastPriceLines = computed(() =>
+  [
+    { text: t('tarieven.vodcastPriceLine1'), amount: t('tarieven.vodcastPriceAmount1') },
+    { text: t('tarieven.vodcastPriceLine2'), amount: t('tarieven.vodcastPriceAmount2') },
+    { text: t('tarieven.vodcastPriceLine3'), amount: t('tarieven.vodcastPriceAmount3') },
+    { text: t('tarieven.vodcastPriceLine4'), amount: '' },
+  ].filter(line => line.text),
+)
 
 </script>
 
@@ -83,7 +157,7 @@ const packages = computed(() => [
     </section>
 
     <!-- Pakketten -->
-    <section class="pricing section">
+    <section id="event" class="pricing section">
       <div class="container">
         <div class="pricing-grid">
           <PricingCard
@@ -92,7 +166,8 @@ const packages = computed(() => [
             v-bind="pkg"
           />
         </div>
-        <div class="download-cta">
+        <p class="package-note">{{ t('tarieven.packageNote') }}</p>
+        <div v-if="SHOW_PRICE_PDF_DOWNLOADS" class="download-cta">
           <p class="download-cta__sub">{{ t('tarieven.downloadText') }}</p>
           <a
             :href="onepagerPdf"
@@ -143,20 +218,13 @@ const packages = computed(() => [
               <li>{{ t('tarieven.vodcastFeature4') }}</li>
             </ul>
             <div class="vodcast__meta-rows">
-              <div class="vodcast__price-row">
-                <span>{{ t('tarieven.vodcastPriceLine1') }}</span>
-                <span>{{ t('tarieven.vodcastPriceAmount1') }}</span>
-              </div>
-              <div class="vodcast__price-row">
-                <span>{{ t('tarieven.vodcastPriceLine2') }}</span>
-                <span>{{ t('tarieven.vodcastPriceAmount2') }}</span>
-              </div>
-              <div class="vodcast__price-row">
-                <span>{{ t('tarieven.vodcastPriceLine3') }}</span>
-                <span>{{ t('tarieven.vodcastPriceAmount3') }}</span>
-              </div>
-              <div class="vodcast__price-row">
-                <span>{{ t('tarieven.vodcastPriceLine4') }}</span>
+              <div
+                v-for="line in vodcastPriceLines"
+                :key="line.text"
+                class="vodcast__price-row"
+              >
+                <span>{{ line.text }}</span>
+                <span v-if="line.amount">{{ line.amount }}</span>
               </div>
             </div>
             <div class="vodcast__price-block">
@@ -166,6 +234,7 @@ const packages = computed(() => [
             <RouterLink :to="vodcastPath(locale)" class="btn btn--primary btn--full">{{ t('tarieven.vodcastMore') }}</RouterLink>
             <RouterLink to="/kennismaken" class="btn btn--outline btn--full">{{ t('tarieven.vodcastCta') }}</RouterLink>
             <a
+              v-if="SHOW_PRICE_PDF_DOWNLOADS"
               :href="vodcastPdf"
               :download="vodcastDownloadName"
               class="vodcast__download"
@@ -241,6 +310,154 @@ const packages = computed(() => [
   line-height: 1.75;
 }
 
+.choice__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+  margin: 0 0 2.5rem;
+  line-height: 1.15;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.choice-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+}
+
+.choice-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #000814;
+}
+
+.choice-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.choice-card--event .choice-card__media img {
+  object-position: center 10%;
+}
+
+.choice-card--year .choice-card__media img {
+  object-position: center 6%;
+}
+
+.choice-card__body {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  align-items: start;
+  flex: 1;
+  padding: 1.75rem 1.75rem 2rem;
+  gap: 0.85rem;
+}
+
+.choice-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  line-height: 1.25;
+  min-height: 1.25em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.choice-card__text {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 28rem;
+  align-self: stretch;
+}
+
+.choice-card__price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.15rem;
+  min-height: 3.15em;
+}
+
+.choice-card__price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.choice-card__price-note {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.3;
+  min-height: 1.3em;
+}
+
+.choice-card__price-note--spacer {
+  visibility: hidden;
+}
+
+.choice-card .btn {
+  margin-top: 0;
+  white-space: normal;
+  text-align: center;
+}
+
+.choice__note {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  margin: 2rem 0 0;
+}
+
+.pricing,
+.jaar,
+.pricing__title {
+  scroll-margin-top: 8.5rem;
+}
+
+.pricing__title {
+  margin-bottom: 2.5rem;
+}
+
+.jaar__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 2.5rem;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.jaar__note {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
 
 .pricing-grid {
   display: grid;
@@ -248,6 +465,14 @@ const packages = computed(() => [
   gap: 1.5rem;
   align-items: stretch;
   margin: 3rem 0 2rem;
+}
+
+.pricing-grid--after-title {
+  margin-top: 0;
+}
+
+.pricing-grid--year {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .download-cta {
@@ -260,10 +485,17 @@ const packages = computed(() => [
   padding-bottom: 1rem;
 }
 
-.download-cta__sub {
+.download-cta__sub,
+.package-note {
   font-size: 0.9rem;
   color: rgba(255,255,255,0.65);
   margin: 0;
+}
+
+.package-note {
+  text-align: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 
 .download-cta .btn {
@@ -463,7 +695,14 @@ const packages = computed(() => [
 }
 
 @media (max-width: 900px) {
-  .pricing-grid {
+  .choice-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .pricing-grid,
+  .pricing-grid--year {
     grid-template-columns: 1fr;
     max-width: 460px;
     margin: 0 auto;

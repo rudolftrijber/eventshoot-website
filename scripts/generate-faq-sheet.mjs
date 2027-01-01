@@ -50,9 +50,9 @@ const faqs = [
   {
     page: 'home', category: 'algemeen', order: 6,
     qNl: 'Werken jullie door heel Nederland?',
-    aNl: 'Ja. Eventshoot.nl is actief door heel Nederland. Reis- en transportkosten worden separaat berekend en vooraf besproken.',
+    aNl: 'Ja. Eventshoot.nl is actief door heel Nederland. Reiskosten worden separaat berekend en vooraf besproken.',
     qEn: 'Do you work throughout the Netherlands?',
-    aEn: 'Yes. Eventshoot.nl is active throughout the Netherlands. Travel and transport costs are calculated separately and discussed in advance.',
+    aEn: 'Yes. Eventshoot.nl is active throughout the Netherlands. Travel costs are calculated separately and discussed in advance.',
   },
 
   // ── EVENTFOTOGRAFIE (6) ───────────────────────────────────────────────────
@@ -323,23 +323,23 @@ const faqs = [
   {
     page: 'tarieven', category: 'tarieven', order: 1,
     qNl: 'Wat kosten de pakketten?',
-    aNl: 'Highlight € 975 (4 uur), Headline € 2.575 (8 uur, meest gekozen) en Heroes € 3.625 (10 uur, foto + video). Alle prijzen excl. BTW. Reis- en transportkosten separaat.',
+    aNl: 'Highlight € 975 (4 uur), Headline € 2.825 (8 uur, meest gekozen) en Heroes € 3.950 (10 uur, foto + video). Alle prijzen excl. BTW. Reiskosten separaat.',
     qEn: 'What do the packages cost?',
-    aEn: 'Highlight € 975 (4 hours), Headline € 2,575 (8 hours, most popular) and Heroes € 3,625 (10 hours, photo + video). All prices excl. VAT. Travel and transport costs separate.',
+    aEn: 'Highlight € 975 (4 hours), Headline € 2,825 (8 hours, most popular) and Heroes € 3,950 (10 hours, photo + video). All prices excl. VAT. Travel costs separate.',
   },
   {
     page: 'tarieven', category: 'tarieven', order: 2,
     qNl: 'Wat zit standaard inbegrepen bij elk pakket?',
-    aNl: 'Een online pre-production meeting, post-production met één correctieronde en AI-ondertiteling op video\'s (met controle op naamweergave). Reisuren, reis- en transportkosten en btw komen daar bovenop.',
+    aNl: 'Benodigde apparatuur, pre-productie en post-productie, met ondertiteling van de korte video\'s. Niet inbegrepen: reisuren, reiskosten en btw.',
     qEn: 'What is included as standard in every package?',
-    aEn: 'An online pre-production meeting, post-production with one revision round and AI subtitling on videos (with name display checks). Travel time, travel and transport costs and VAT are additional.',
+    aEn: 'Required equipment, pre-production and post-production, with subtitling of the short videos. Not included: travel hours, travel costs and VAT.',
   },
   {
     page: 'tarieven', category: 'tarieven', order: 3,
     qNl: 'Zitten reiskosten in de prijs?',
-    aNl: 'Nee. Reis- en transportkosten worden separaat berekend en vooraf besproken. Eventshoot.nl werkt door heel Nederland.',
+    aNl: 'Nee. Reisuren en reiskosten worden apart berekend en vooraf besproken.',
     qEn: 'Are travel costs included in the price?',
-    aEn: 'No. Travel and transport costs are calculated separately and discussed in advance. Eventshoot.nl works throughout the Netherlands.',
+    aEn: 'No. Travel hours and travel costs are calculated separately and discussed in advance.',
   },
   {
     page: 'tarieven', category: 'tarieven', order: 4,
@@ -347,13 +347,6 @@ const faqs = [
     aNl: 'Same-day levering (€ 425 / € 650 / € 925), human ondertiteling € 13 per minuut (Headline/Heroes), en event promotievideo op offerte.',
     qEn: 'What are the add-ons?',
     aEn: 'Same-day delivery (€ 425 / € 650 / € 925), human subtitling € 13 per minute (Headline/Heroes), and event promo video on quote.',
-  },
-  {
-    page: 'tarieven', category: 'tarieven', order: 5,
-    qNl: 'Zit een correctieronde inbegrepen?',
-    aNl: 'Ja. Post-production met één correctieronde zit in alle pakketten inbegrepen.',
-    qEn: 'Is a revision round included?',
-    aEn: 'Yes. Post-production with one revision round is included in all packages.',
   },
   {
     page: 'tarieven', category: 'tarieven', order: 6,
@@ -455,16 +448,16 @@ const faqs = [
   {
     page: 'event-vodcast-recording', category: 'vodcast', order: 1,
     qNl: 'Wat is Event Vodcast Recording?',
-    aNl: 'Op je event lopen je keynotesprekers, executives en klanten toch al rond. Wij interviewen hen in een tijdelijke videostudio op locatie. Uit één eventdag haal je ca. 40 branded video\'s: ca. 8 long form vodcasts van ca. 20 minuten, 3 tot 4 verticale shorts per aflevering en een BTS van de vodcastdag.',
+    aNl: 'Op je event lopen je keynotesprekers, executives en klanten toch al rond. Wij interviewen hen in een tijdelijke videostudio op locatie. Uit één eventdag haal je ca. 40 branded video\'s: ca. 8 long form vodcasts van ca. 20 minuten en een BTS van de vodcastdag.',
     qEn: 'What is Event Vodcast Recording?',
-    aEn: 'Your keynote speakers, executives and clients are already at your event. We interview them in a temporary video studio on location. From one event day you get about 40 branded videos: about 8 long form vodcasts of about 20 minutes, 3 to 4 vertical shorts per episode and a BTS of the vodcast day.',
+    aEn: 'Your keynote speakers, executives and clients are already at your event. We interview them in a temporary video studio on location. From one event day you get about 40 branded videos: about 8 long form vodcasts of about 20 minutes and a BTS of the vodcast day.',
   },
   {
     page: 'event-vodcast-recording', category: 'vodcast', order: 2,
     qNl: 'Hoeveel video\'s levert één eventdag op?',
-    aNl: 'Ca. 8 vodcasts van ca. 20 minuten, plus 3 tot 4 verticale short form video\'s per aflevering en een BTS van de vodcastdag. Samen ca. 40 branded video\'s voor € 3.725.',
+    aNl: 'Ca. 8 vodcasts van ca. 20 minuten en een BTS van de vodcastdag. Samen ca. 40 branded video\'s voor € 3.850.',
     qEn: 'How many videos do you get from one event day?',
-    aEn: 'About 8 vodcasts of about 20 minutes, plus 3 to 4 vertical short form videos per episode and a BTS of the vodcast day. Together about 40 branded videos for € 3,725.',
+    aEn: 'About 8 vodcasts of about 20 minutes and a BTS of the vodcast day. Together about 40 branded videos for € 3,850.',
   },
   {
     page: 'event-vodcast-recording', category: 'vodcast', order: 3,
@@ -483,9 +476,9 @@ const faqs = [
   {
     page: 'event-vodcast-recording', category: 'vodcast', order: 5,
     qNl: 'Wat is het verschil tussen long form en short form?',
-    aNl: 'Long form is de volledige aflevering van ca. 20 minuten, voor je eigen website, video- of podcastkanaal. Per aflevering knippen we met AI 3 tot 4 verticale short form clips voor social media. Daarnaast leveren we een BTS van de vodcastdag. Alles in jouw huisstijl, klaar voor je marketeer.',
+    aNl: 'Long form is de volledige aflevering van ca. 20 minuten, voor je eigen website, video- of podcastkanaal. Daarnaast leveren we een BTS van de vodcastdag. Alles in jouw huisstijl, klaar voor je marketeer.',
     qEn: 'What is the difference between long form and short form?',
-    aEn: 'Long form is the full episode of about 20 minutes, for your own website, video or podcast channel. Per episode we also cut 3 to 4 vertical short form clips for social media with AI. We also deliver a BTS of the vodcast day. Everything in your house style, ready for your marketer.',
+    aEn: 'Long form is the full episode of about 20 minutes, for your own website, video or podcast channel. We also deliver a BTS of the vodcast day. Everything in your house style, ready for your marketer.',
   },
   {
     page: 'event-vodcast-recording', category: 'vodcast', order: 6,
@@ -497,9 +490,9 @@ const faqs = [
   {
     page: 'event-vodcast-recording', category: 'vodcast', order: 7,
     qNl: 'Wat kost Event Vodcast Recording?',
-    aNl: '€ 3.725 voor het totaalpakket. Dat is ca. 8 vodcasts van ca. 20 minuten, 3 tot 4 verticale shorts per aflevering en een BTS van de vodcastdag. Samen ca. 40 video\'s. Excl. reis- en verblijfkosten en btw.',
+    aNl: '€ 3.850 voor het totaalpakket. Dat is ca. 8 vodcasts van ca. 20 minuten en een BTS van de vodcastdag. Samen ca. 40 video\'s. Excl. reis- en verblijfkosten en btw.',
     qEn: 'What does Event Vodcast Recording cost?',
-    aEn: '€ 3,725 for the full package. That is about 8 vodcasts of about 20 minutes, 3 to 4 vertical shorts per episode and a BTS of the vodcast day. Together about 40 videos. Excl. travel and accommodation costs and VAT.',
+    aEn: '€ 3,850 for the full package. That is about 8 vodcasts of about 20 minutes and a BTS of the vodcast day. Together about 40 videos. Excl. travel and accommodation costs and VAT.',
   },
 ]
 

@@ -16,7 +16,7 @@ const PAGES = [
     path: '/diensten/event-vodcast-recording',
     title: 'Event Vodcast Recording | Eventshoot.nl',
     description:
-      'Ca. 40 branded video\'s uit één eventdag, voor € 3.725. Ca. 8 vodcasts van ca. 20 minuten, 3 tot 4 verticale shorts per aflevering en een BTS. Geen studio, geen cameraploeg.',
+      'Ca. 40 branded video\'s uit één eventdag, voor € 3.850. Ca. 8 vodcasts van ca. 20 minuten en een BTS. Geen studio, geen cameraploeg.',
     image: `${BASE_URL}/DATA_EVENTSHOOT/SITE_IMAGES/VODCAST/RT202570.jpg`,
     locale: 'nl_NL',
   },
@@ -54,10 +54,26 @@ const PAGES = [
     locale: 'nl_NL',
   },
   {
+    path: '/tarieven',
+    title: 'Tarieven voor eventcontent | Eventshoot.nl',
+    description:
+      'Drie pakketten voor eventfotografie en eventvideo. Highlight vanaf €975, Headline €2.825, Heroes €3.950. Plus Event Vodcast Recording € 3.850.',
+    image: `${BASE_URL}/eventshoot-84.jpg`,
+    locale: 'nl_NL',
+  },
+  {
+    path: '/tarieven/per-jaar',
+    title: 'Een jaar lang wekelijks zichtbaar | Eventshoot.nl',
+    description:
+      'Eén dag opnemen en 52 keer posten. Wij nemen één dag op bij je event. Daar maken we een jaar lang content van, video\'s, foto\'s en posts.',
+    image: `${BASE_URL}/eventshoot-84.jpg`,
+    locale: 'nl_NL',
+  },
+  {
     path: '/en/diensten/event-vodcast-recording',
     title: 'Event Vodcast Recording | Eventshoot.nl',
     description:
-      'About 40 branded videos from one event day, for € 3,725. About 8 vodcasts of about 20 minutes, 3 to 4 vertical shorts per episode and a BTS. No studio, no camera crew.',
+      'About 40 branded videos from one event day, for € 3,850. About 8 vodcasts of about 20 minutes and a BTS. No studio, no camera crew.',
     image: `${BASE_URL}/DATA_EVENTSHOOT/SITE_IMAGES/VODCAST/RT202570.jpg`,
     locale: 'en_GB',
   },

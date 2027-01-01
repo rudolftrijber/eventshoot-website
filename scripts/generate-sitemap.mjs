@@ -21,6 +21,7 @@ const STATIC_PAGES = [
   { path: '/en/diensten/event-vodcast-recording', priority: '0.8', changefreq: 'monthly' },
   { path: '/werk', priority: '0.8', changefreq: 'monthly' },
   { path: '/tarieven', priority: '0.9', changefreq: 'monthly' },
+  { path: '/tarieven/per-jaar', priority: '0.8', changefreq: 'monthly' },
   { path: '/kennismaken', priority: '0.9', changefreq: 'monthly' },
   { path: '/over-rolf', priority: '0.8', changefreq: 'monthly' },
   { path: '/eventkennis', priority: '0.8', changefreq: 'weekly' },

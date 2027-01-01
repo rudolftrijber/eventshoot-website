@@ -47,7 +47,7 @@ Eventshoot.nl is de website van Rolf Trijber, eventfotograaf en videograaf met 4
 
 Kernbeloftes (in deze volgorde): 25+ kant-en-klare items per event, geleverd binnen 48 uur, gefotografeerd en gefilmd door mensen. Motto: "Jouw event is een goudmijn aan content."
 
-Pakketten (excl. BTW): Highlight €975 (4 uur, social aftermovie), Headline €2.575 (8 uur, meest gekozen, social + corporate aftermovie), Heroes €3.625 (10 uur, social + corporate aftermovie + interviews).
+Pakketten (excl. BTW): Highlight €975 (4 uur, social aftermovie), Headline €2.825 (8 uur, meest gekozen, social + corporate aftermovie), Heroes €3.950 (10 uur, social + corporate aftermovie + interviews).
 
 Ideale klanten: brancheverenigingen, eventbureaus en DMC's, hotels met congresfaciliteiten, bedrijven met eigen events, en marketingbureaus. De klant heeft iemand die content kan uitrollen (marketeer of communicatiemedewerker).
 
@@ -56,13 +56,14 @@ Ideale klanten: brancheverenigingen, eventbureaus en DMC's, hotels met congresfa
 ${link('Home', `${BASE}/`, 'Propositie, USP\'s, pakketten en reviews')}
 ${link('Eventfotografie', `${BASE}/eventfotografie`, 'Foto\'s voor LinkedIn, website en nieuwsbrief, binnen 48 uur')}
 ${link('Eventvideo', `${BASE}/eventvideo`, 'Social aftermovies, corporate aftermovies en interviews')}
-${link('Event Vodcast Recording', `${BASE}/diensten/event-vodcast-recording`, 'Ca. 40 branded video\'s uit één eventdag, voor € 3.725')}
-${link('Event Vodcast Recording (EN)', `${BASE}/en/diensten/event-vodcast-recording`, 'About 40 branded videos from one event day, for € 3,725')}
+${link('Event Vodcast Recording', `${BASE}/diensten/event-vodcast-recording`, 'Ca. 40 branded video\'s uit één eventdag, voor € 3.850')}
+${link('Event Vodcast Recording (EN)', `${BASE}/en/diensten/event-vodcast-recording`, 'About 40 branded videos from one event day, for € 3,850')}
 ${link('Soevereine video', `${BASE}/soevereinevideo`, 'Van opname tot bereik, met hosting in Europese datacenters')}
 ${link('Video zelftest', `${BASE}/video-zelftest`, 'Zeven vragen: ben je klaar voor B2B video?')}
 ${link('IT Event Goudmijn', `${BASE}/it-event-goudmijn`, 'Gratis online workshop op 4 januari: een half jaar content uit één IT-event')}
 ${link('Werk / portfolio', `${BASE}/werk`, 'Selectie congressen, jaarcongressen en bedrijfsbijeenkomsten')}
 ${link('Tarieven', `${BASE}/tarieven`, 'Highlight, Headline en Heroes pakketten')}
+${link('Tarieven per jaar', `${BASE}/tarieven/per-jaar`, 'Een jaar lang wekelijks zichtbaar, Contentgoudmijn Vodcast en Heroes')}
 
 ## Voor wie
 

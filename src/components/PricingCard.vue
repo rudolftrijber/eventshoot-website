@@ -8,28 +8,33 @@ defineProps<{
   price: string
   description: string
   features: string[]
-  image: string
+  image?: string
   highlighted?: boolean
+  note?: string
+  badge?: string
+  label?: string
 }>()
 </script>
 
 <template>
   <div class="card" :class="{ 'card--highlighted': highlighted }">
-    <div v-if="highlighted" class="card__badge">{{ t('pricing.mostChosen') }}</div>
+    <div v-if="highlighted" class="card__badge">{{ badge || t('pricing.mostChosen') }}</div>
     <div v-else class="card__spacer"></div>
     <div class="card__inner">
       <h3 class="card__name">{{ name }}</h3>
-      <div class="card__img-wrap">
+      <div v-if="image" class="card__img-wrap">
         <img :src="image" :alt="name" class="card__img" />
       </div>
       <div class="card__price" :class="{ 'card__price--accent': highlighted }">{{ price }}</div>
       <p class="card__desc">{{ description }}</p>
+      <p v-if="label" class="card__label">{{ label }}</p>
       <ul class="card__features">
         <li v-for="feature in features" :key="feature">
           <span class="card__check">✓</span>
           <span>{{ feature }}</span>
         </li>
       </ul>
+      <p v-if="note" class="card__note">{{ note }}</p>
     </div>
   </div>
 </template>
@@ -120,6 +125,22 @@ defineProps<{
   color: rgba(255, 255, 255, 0.45);
   line-height: 1.6;
   text-align: center;
+}
+
+.card__label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+}
+
+.card__note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.6;
+  text-align: center;
+  margin: 0;
 }
 
 .card__features {
