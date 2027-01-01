@@ -104,8 +104,8 @@ export default {
       description: 'About 40 branded videos from one event day, for € 3,850. About 8 vodcasts of about 20 minutes and a BTS. No studio, no camera crew.',
     },
     contentmarketing: {
-      title: 'Contentmarketing voor je event | Eventshoot.nl',
-      description: 'Eén dag opnemen op je event, een jaar lang iedere week een post. Wij maken de content en plaatsen die ook als je dat wilt.',
+      title: 'Content marketing for your event | Eventshoot.nl',
+      description: 'Record one day at your event, then a post every week for a year. We make the content and publish it too if you want.',
     },
   },
   belRolf: {

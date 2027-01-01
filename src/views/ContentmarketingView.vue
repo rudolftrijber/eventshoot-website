@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted } from 'vue'
-import {
-  CalendarDaysIcon,
-  ChatBubbleLeftRightIcon,
-  LightBulbIcon,
-  ClipboardDocumentCheckIcon,
-} from '@heroicons/vue/24/outline'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ClientLogoCarousel from '@/components/ClientLogoCarousel.vue'
@@ -16,91 +10,246 @@ import OptimizedImage from '@/components/OptimizedImage.vue'
 import { usePageSeo } from '@/composables/usePageSeo'
 import ReviewsEmbed from '@/components/ReviewsEmbed.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 /** Vimeo-video komt later. Nu niets tonen, ook geen leeg vlak. */
 const CONTENTMARKETING_VIMEO = ''
 
+const PHOTO_TABLE = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/_RG10419.jpg'
+const PHOTO_INTERVIEW = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/PAS_DenHaag_5_10_26-257.jpg'
+const PHOTO_KNOWLEDGE = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/PAS_DenHaag_5_10_26-145.jpg'
+const PHOTO_WORK = '/DATA_EVENTSHOOT/SITE_IMAGES/EVENTFOTOS/_RG10412.jpg'
+
+const isEnglish = computed(() => locale.value.startsWith('en'))
+
+const copy = computed(() =>
+  isEnglish.value
+    ? {
+        h1: 'Content marketing for your event.',
+        sub: 'Record one day, then a post every week for a year. We make the content, and we publish it too if you want.',
+        ctaMeet: 'Get in touch',
+        ctaRates: 'View pricing',
+        motto: 'Your event is a goldmine of content.',
+        explainTitle: 'No marketer? No problem.',
+        explainText:
+          'After an event, good content often sits unused, because nobody has time to publish it. We solve that. We record one day at your event and turn it into a year of content: videos, photos and posts.',
+        processTitle: 'How it works.',
+        steps: [
+          {
+            n: 1,
+            title: 'Record one day',
+            text: 'Table conversations or short interviews at your event, about the hot topics of that moment.',
+          },
+          {
+            n: 2,
+            title: 'We make the content',
+            text: 'Long and short videos, photos and post texts, in your house style.',
+          },
+          {
+            n: 3,
+            title: 'You get a posting calendar',
+            text: 'You see in advance what will be published when.',
+          },
+          {
+            n: 4,
+            title: 'A post every week',
+            text: 'Your own marketer publishes the content, or we do it for you.',
+          },
+        ],
+        yieldTitle: 'What it delivers.',
+        yields: [
+          {
+            title: 'Visible every week',
+            text: 'Record one day and post 52 times. We record one day at your event. From that we make a year of content: videos, photos and posts. That way you stay visible every week, with real conversations.',
+            photo: PHOTO_TABLE,
+            alt: 'Recording of a table conversation during an event',
+            flip: false,
+            blue: false,
+          },
+          {
+            title: 'Real people',
+            text: 'Your clients, speakers and colleagues speaking. No AI videos and no stock footage. The images are always genuinely recorded at your event.',
+            photo: PHOTO_INTERVIEW,
+            alt: 'Interview recording with camera crew at an event',
+            flip: true,
+            blue: true,
+          },
+          {
+            title: 'Share knowledge',
+            text: 'You show what you know. That works better than selling. You use the conversations, videos and photos from your event to share knowledge for a year. That way you stay visible, even after the event is over.',
+            photo: PHOTO_KNOWLEDGE,
+            alt: 'Panel conversation sharing knowledge at a business event',
+            flip: false,
+            blue: false,
+          },
+          {
+            title: 'Less work',
+            text: 'The planning and post texts are ready. We deliver everything ready to publish, with a posting calendar and post texts. We record on one day, at your event. After that we make the content.',
+            photo: PHOTO_WORK,
+            alt: 'Table conversation being recorded, with the edit monitor in view',
+            flip: true,
+            blue: true,
+          },
+        ],
+        whoTitle: 'Who publishes the content?',
+        whoCards: [
+          {
+            title: 'Your own marketer',
+            label: 'Zilver',
+            text: 'We deliver everything ready to publish, with a posting calendar and post texts.',
+            features: [
+              'Long and short videos, photos and post texts, in your house style',
+              'Posting calendar: you see in advance what will be published when',
+              'Your own marketer publishes the content',
+            ],
+          },
+          {
+            title: 'We publish',
+            label: 'Goud',
+            text: 'You do not have to look after it. No marketer? Then it still works.',
+            features: [
+              'Everything you get with Zilver',
+              'We publish the content for you',
+              'You do not have to look after it',
+            ],
+          },
+        ],
+        whoCta: 'View annual pricing',
+        schemaName: 'Content marketing for your event',
+        schemaDescription:
+          'Record one day at your event, then a post every week for a year. We make the content and publish it too if you want.',
+      }
+    : {
+        h1: 'Contentmarketing voor je event.',
+        sub: 'Eén dag opnemen, een jaar lang iedere week een post. Wij maken de content, en plaatsen die ook als je dat wilt.',
+        ctaMeet: 'Kennismaken',
+        ctaRates: 'Bekijk de tarieven',
+        motto: 'Jouw event is een goudmijn aan content.',
+        explainTitle: 'Geen marketeer? Geen probleem.',
+        explainText:
+          'Na een event blijft goede content vaak liggen, omdat niemand tijd heeft om die te plaatsen. Dat lossen wij op. We nemen één dag op bij je event en maken daar een jaar lang content van: video\'s, foto\'s en posts.',
+        processTitle: 'Hoe het werkt.',
+        steps: [
+          {
+            n: 1,
+            title: 'Eén dag opnemen',
+            text: 'Tafelgesprekken of korte interviews op je event, over de hot topics van dat moment.',
+          },
+          {
+            n: 2,
+            title: 'Wij maken de content',
+            text: 'Lange en korte video\'s, foto\'s en postteksten, in jouw huisstijl.',
+          },
+          {
+            n: 3,
+            title: 'Je krijgt een postagenda',
+            text: 'Je ziet vooraf wat er wanneer geplaatst wordt.',
+          },
+          {
+            n: 4,
+            title: 'Iedere week een post',
+            text: 'Je eigen marketeer plaatst de content, of wij doen het voor je.',
+          },
+        ],
+        yieldTitle: 'Wat het oplevert.',
+        yields: [
+          {
+            title: 'Iedere week zichtbaar',
+            text: 'Eén dag opnemen en 52 keer posten. Wij nemen één dag op bij je event. Daar maken we een jaar lang content van: video\'s, foto\'s en posts. Zo ben je iedere week zichtbaar, met echte gesprekken.',
+            photo: PHOTO_TABLE,
+            alt: 'Opname van een tafelgesprek tijdens een event',
+            flip: false,
+            blue: false,
+          },
+          {
+            title: 'Echte mensen',
+            text: 'Je klanten, sprekers en collega\'s aan het woord. Geen AI-video\'s en geen stockbeelden. De beelden zijn altijd echt opgenomen op je event.',
+            photo: PHOTO_INTERVIEW,
+            alt: 'Interviewopname met cameraploeg tijdens een event',
+            flip: true,
+            blue: true,
+          },
+          {
+            title: 'Kennis delen',
+            text: 'Je laat zien wat je weet. Dat werkt beter dan verkopen. Je gebruikt de gesprekken, video\'s en foto\'s van je event om een jaar lang kennis te delen. Zo blijf je zichtbaar, ook als het event voorbij is.',
+            photo: PHOTO_KNOWLEDGE,
+            alt: 'Panelgesprek waarin kennis wordt gedeeld tijdens een zakelijk event',
+            flip: false,
+            blue: false,
+          },
+          {
+            title: 'Minder werk',
+            text: 'Planning en postteksten liggen klaar. Wij leveren alles kant-en-klaar, met postagenda en postteksten. De opnames doen we op één dag, op je event. Daarna maken wij de content.',
+            photo: PHOTO_WORK,
+            alt: 'Tafelgesprek wordt opgenomen, met de montagemonitor in beeld',
+            flip: true,
+            blue: true,
+          },
+        ],
+        whoTitle: 'Wie plaatst de content?',
+        whoCards: [
+          {
+            title: 'Je eigen marketeer',
+            label: 'Zilver',
+            text: 'Wij leveren alles kant-en-klaar, met postagenda en postteksten.',
+            features: [
+              'Lange en korte video\'s, foto\'s en postteksten, in jouw huisstijl',
+              'Postagenda: je ziet vooraf wat er wanneer geplaatst wordt',
+              'Je eigen marketeer plaatst de content',
+            ],
+          },
+          {
+            title: 'Wij plaatsen',
+            label: 'Goud',
+            text: 'Jij hebt er geen omkijken naar. Geen marketeer? Dan kan het ook.',
+            features: [
+              'Alles wat je bij Zilver krijgt',
+              'Wij plaatsen de content voor je',
+              'Jij hebt er geen omkijken naar',
+            ],
+          },
+        ],
+        whoCta: 'Bekijk de tarieven per jaar',
+        schemaName: 'Contentmarketing voor je event',
+        schemaDescription:
+          'Eén dag opnemen op je event, een jaar lang iedere week een post. Wij maken de content en plaatsen die ook als je dat wilt.',
+      },
+)
+
 usePageSeo('contentmarketing', {
   url: 'https://eventshoot.nl/diensten/contentmarketing',
   image: 'https://eventshoot.nl/eventshoot-95.jpg',
-  fixedLocale: 'nl',
 })
 
-onMounted(() => {
+function applySchema() {
   const existing = document.getElementById('service-schema-contentmarketing')
-  if (existing) return
+  existing?.remove()
   const script = document.createElement('script')
   script.id = 'service-schema-contentmarketing'
   script.type = 'application/ld+json'
   script.text = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Contentmarketing',
-    name: 'Contentmarketing voor je event',
+    serviceType: isEnglish.value ? 'Content marketing' : 'Contentmarketing',
+    name: copy.value.schemaName,
     provider: { '@type': 'LocalBusiness', name: 'Eventshoot.nl' },
-    areaServed: 'Nederland',
-    description:
-      'Eén dag opnemen op je event, een jaar lang iedere week een post. Wij maken de content en plaatsen die ook als je dat wilt.',
+    areaServed: isEnglish.value ? 'The Netherlands' : 'Nederland',
+    description: copy.value.schemaDescription,
     url: 'https://eventshoot.nl/diensten/contentmarketing',
   })
   document.head.appendChild(script)
-})
+}
+
+onMounted(applySchema)
+watch(copy, applySchema)
 
 onUnmounted(() => {
   document.getElementById('service-schema-contentmarketing')?.remove()
 })
-
-const steps = [
-  {
-    n: 1,
-    title: 'Eén dag opnemen',
-    text: 'Tafelgesprekken of korte interviews op je event, over de hot topics van dat moment.',
-  },
-  {
-    n: 2,
-    title: 'Wij maken de content',
-    text: 'Lange en korte video\'s, foto\'s en postteksten, in jouw huisstijl.',
-  },
-  {
-    n: 3,
-    title: 'Je krijgt een postagenda',
-    text: 'Je ziet vooraf wat er wanneer geplaatst wordt.',
-  },
-  {
-    n: 4,
-    title: 'Iedere week een post',
-    text: 'Je eigen marketeer plaatst de content, of wij doen het voor je.',
-  },
-]
-
-const yieldItems = computed(() => [
-  {
-    icon: CalendarDaysIcon,
-    title: 'Iedere week zichtbaar',
-    text: 'Eén dag opnemen en 52 keer posten.',
-  },
-  {
-    icon: ChatBubbleLeftRightIcon,
-    title: 'Echte mensen',
-    text: 'Je klanten, sprekers en collega\'s aan het woord. Geen AI-video\'s en geen stockbeelden.',
-  },
-  {
-    icon: LightBulbIcon,
-    title: 'Kennis delen',
-    text: 'Je laat zien wat je weet. Dat werkt beter dan verkopen.',
-  },
-  {
-    icon: ClipboardDocumentCheckIcon,
-    title: 'Minder werk',
-    text: 'Planning en postteksten liggen klaar.',
-  },
-])
 </script>
 
 <template>
   <main>
-    <!-- 1. Hero -->
     <section class="cm-hero">
       <div class="cm-hero__bg">
         <OptimizedImage
@@ -112,31 +261,23 @@ const yieldItems = computed(() => [
         <div class="cm-hero__overlay"></div>
       </div>
       <div class="container cm-hero__content">
-        <h1>Contentmarketing voor je event.</h1>
-        <p>Eén dag opnemen, een jaar lang iedere week een post. Wij maken de content, en plaatsen die ook als je dat wilt.</p>
+        <h1>{{ copy.h1 }}</h1>
+        <p>{{ copy.sub }}</p>
         <div class="cm-hero__btns">
-          <RouterLink to="/kennismaken" class="btn btn--primary btn--lg">Kennismaken</RouterLink>
-          <RouterLink to="/tarieven/per-jaar" class="btn btn--outline btn--lg">Bekijk de tarieven</RouterLink>
+          <RouterLink to="/kennismaken" class="btn btn--primary btn--lg">{{ copy.ctaMeet }}</RouterLink>
+          <RouterLink to="/tarieven/per-jaar" class="btn btn--outline btn--lg">{{ copy.ctaRates }}</RouterLink>
         </div>
       </div>
     </section>
 
-    <!-- 2. Mottostrook -->
-    <section class="motto-bar">
-      <div class="container motto-bar__inner">
-        <p class="motto-bar__text">Jouw event is een goudmijn aan content.</p>
-      </div>
-    </section>
-
-    <!-- 3. Uitleg -->
     <section class="cm-explain section">
       <div class="container">
-        <h2 class="cm-explain__title">Geen marketeer? Geen probleem.</h2>
-        <p class="cm-explain__text">Na een event blijft goede content vaak liggen, omdat niemand tijd heeft om die te plaatsen. Dat lossen wij op. We nemen één dag op bij je event en maken daar een jaar lang content van: video's, foto's en posts.</p>
+        <h2 class="cm-explain__title">{{ copy.explainTitle }}</h2>
+        <p class="cm-explain__text">{{ copy.explainText }}</p>
         <div v-if="CONTENTMARKETING_VIMEO" class="cm-explain__media">
           <iframe
             :src="CONTENTMARKETING_VIMEO"
-            title="Contentmarketing voor je event"
+            :title="copy.h1"
             allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen
             loading="lazy"
@@ -145,12 +286,11 @@ const yieldItems = computed(() => [
       </div>
     </section>
 
-    <!-- 4. Hoe het werkt -->
     <section class="process section section--blue">
       <div class="container">
-        <SectionHeading title="Hoe het werkt." />
+        <SectionHeading :title="copy.processTitle" />
         <div class="process__grid">
-          <div v-for="step in steps" :key="step.n" class="process__card">
+          <div v-for="step in copy.steps" :key="step.n" class="process__card">
             <div class="process__num">{{ step.n }}</div>
             <h3 class="process__title">{{ step.title }}</h3>
             <p class="process__text">{{ step.text }}</p>
@@ -159,36 +299,53 @@ const yieldItems = computed(() => [
       </div>
     </section>
 
-    <!-- 5. Wat het oplevert -->
-    <section class="cm-yield section">
+    <section class="motto-bar">
+      <div class="container motto-bar__inner">
+        <p class="motto-bar__text">{{ copy.motto }}</p>
+      </div>
+    </section>
+
+    <section class="cm-yield-head section">
       <div class="container">
-        <SectionHeading title="Wat het oplevert." />
-        <div class="cm-yield__grid">
-          <article v-for="item in yieldItems" :key="item.title" class="cm-yield__card">
-            <component :is="item.icon" class="cm-yield__icon" aria-hidden="true" />
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.text }}</p>
-          </article>
+        <SectionHeading :title="copy.yieldTitle" />
+      </div>
+    </section>
+
+    <section
+      v-for="item in copy.yields"
+      :key="item.title"
+      class="cm-yield section"
+      :class="{ 'section--blue': item.blue }"
+    >
+      <div class="container cm-yield__row" :class="{ 'cm-yield__row--flip': item.flip }">
+        <div class="cm-yield__copy">
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.text }}</p>
+        </div>
+        <div class="cm-yield__photo">
+          <OptimizedImage :src="item.photo" :alt="item.alt" preset="content" />
         </div>
       </div>
     </section>
 
-    <!-- 6. Wie plaatst de content? -->
     <section class="cm-who">
       <div class="container">
-        <h2 class="cm-who__title">Wie plaatst de content?</h2>
+        <h2 class="cm-who__title">{{ copy.whoTitle }}</h2>
         <div class="cm-who__grid">
-          <article class="cm-who__card">
-            <h3>Je eigen marketeer</h3>
-            <p>Wij leveren alles kant-en-klaar, met postagenda en postteksten. Dit is Zilver.</p>
-          </article>
-          <article class="cm-who__card">
-            <h3>Wij plaatsen</h3>
-            <p>Jij hebt er geen omkijken naar. Dit is Goud.</p>
+          <article v-for="card in copy.whoCards" :key="card.title" class="cm-who__card">
+            <p class="cm-who__label">{{ card.label }}</p>
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.text }}</p>
+            <ul class="cm-who__list">
+              <li v-for="feature in card.features" :key="feature">
+                <span class="cm-who__check">✓</span>
+                <span>{{ feature }}</span>
+              </li>
+            </ul>
           </article>
         </div>
         <div class="cm-who__cta">
-          <RouterLink to="/tarieven/per-jaar" class="btn btn--primary btn--lg">Bekijk de tarieven per jaar</RouterLink>
+          <RouterLink to="/tarieven/per-jaar" class="btn btn--primary btn--lg">{{ copy.whoCta }}</RouterLink>
         </div>
       </div>
     </section>
@@ -372,49 +529,41 @@ const yieldItems = computed(() => [
   line-height: 1.7;
 }
 
-.cm-yield {
-  padding: 5rem 0;
+.cm-yield-head {
+  padding: 4.5rem 0 1rem;
 }
 
-.cm-yield__grid {
+.cm-yield__row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-  margin-top: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
 }
 
-.cm-yield__card {
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 12px;
-  padding: 1.75rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  transition: background var(--transition);
+.cm-yield__row--flip .cm-yield__photo {
+  order: -1;
 }
 
-.cm-yield__card:hover {
-  background: rgba(0, 0, 0, 0.50);
-}
-
-.cm-yield__icon {
-  width: 28px;
-  height: 28px;
-  color: #fff;
-  stroke-width: 1.5;
-  flex-shrink: 0;
-}
-
-.cm-yield__card h3 {
-  font-size: 1.05rem;
+.cm-yield__copy h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
 }
 
-.cm-yield__card p {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.7;
+.cm-yield__copy p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.85;
+}
+
+.cm-yield__photo :deep(picture),
+.cm-yield__photo :deep(img) {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  aspect-ratio: 16/9;
 }
 
 .cm-who {
@@ -438,22 +587,55 @@ const yieldItems = computed(() => [
 }
 
 .cm-who__card {
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
   padding: 2rem 1.75rem;
+}
+
+.cm-who__label {
+  color: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
 }
 
 .cm-who__card h3 {
   font-size: 1.5rem;
   font-weight: 800;
-  margin-bottom: 1rem;
-  color: var(--color-accent);
+  margin-bottom: 0.85rem;
+  color: #fff;
 }
 
-.cm-who__card p {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.75);
+.cm-who__card > p:not(.cm-who__label) {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.82);
   line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.cm-who__list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cm-who__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.55;
+}
+
+.cm-who__check {
+  color: var(--color-accent);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .cm-who__cta {
@@ -467,9 +649,17 @@ const yieldItems = computed(() => [
 }
 
 @media (max-width: 900px) {
-  .process__grid,
-  .cm-yield__grid {
+  .process__grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cm-yield__row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .cm-yield__row--flip .cm-yield__photo {
+    order: 0;
   }
 }
 
@@ -481,7 +671,6 @@ const yieldItems = computed(() => [
   }
 
   .process__grid,
-  .cm-yield__grid,
   .cm-who__grid {
     grid-template-columns: 1fr;
   }
